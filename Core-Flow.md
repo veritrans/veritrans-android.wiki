@@ -209,9 +209,10 @@ There are several payment methods supported by this SDK.
 
 To implement credit card payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage).
 
-### Offers for Credit Card
+There are some optional features for Credit Card Payment.
 
-To implement offers or promos for credit card read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards).
+- [Offers or Promotion](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
+- [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
 
 ### Bank Transfer 
 
