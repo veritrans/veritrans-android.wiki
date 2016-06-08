@@ -144,7 +144,7 @@ transactionRequest.setBillingAddressArrayList(billingAddressList);
 
 ### Set Shipping Address
 
-**ShippingAddress** class holds information about billing. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
+**ShippingAddress** class holds information about shipping address. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
 
 ```Java
 ShippingAddress shippingAddress1 = new ShippingAddress(String firstName, String lastName, String address, String city, String postalCode, String phone, String countryCode);
@@ -158,6 +158,18 @@ shippingAddressList.add(shippingAddress1);
 
 // Set shipping address list into transaction request.
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
+```
+
+### Set Bill Info 
+
+**BillInfoModel** class holds information about billing information that will be shown at billing details.
+
+To set this in TransactionRequest use following code -
+
+```Java
+BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
+// Set the bill info on transaction details
+transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
 ##  Setting Transaction Details
