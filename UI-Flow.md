@@ -1,11 +1,11 @@
 # Overview
 
-In this flow sdk provides an UI to take required information from user to execute transaction.
+In this flow SDK provides an UI to take required information from user to execute transaction.
 
 To perform transaction using this, follow the steps given below:
 
-1. Set transaction request information to sdk.
-2. Register a **Broadcast Receiver** to handle payment response.
+1. Setup SDK and customize it (optional).
+2. Set transaction request information to SDK.
 3. Specify which transaction method that is supported by merchant.
 4. Call the startPaymentUiFlow().
 
@@ -95,6 +95,8 @@ It is also only available in the UI flow mode.
 
 ## Starting UI Flow
 
+There are two modes of UI flow. 
+
 ### Payment Mode
 
 In this flow you **must** set transaction request information to SDK.
@@ -117,6 +119,7 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 
 IS_SECURE - set to true if using 3D secure
 ```
+
 
 To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current activity instance.
 
