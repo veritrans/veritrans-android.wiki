@@ -102,8 +102,9 @@ These are common parameters which are required in all types of transaction.
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
 ```Java
-    CustomerDetails customer = new CustomerDetails(String firstName, String lastName, String email, String phone);
-    transactionRequest.setCustomerDetails(customer);
+CustomerDetails customer = new CustomerDetails(String firstName, String lastName, String email, String phone);
+// Set customer details on 
+transactionRequest.setCustomerDetails(customer);
 ```
 
 ### Set Item details
@@ -138,7 +139,7 @@ billingAddressList.add(billingAddress1);
 billingAddressList.add(billingAddress2);
 
 // Set billing address list into transaction request
-transactionRequest.setBillingAddress(billingAddressList);
+transactionRequest.setBillingAddressArrayList(billingAddressList);
 ```
 
 ### Set Shipping Address
@@ -156,7 +157,7 @@ shippingAddressList.add(shippingAddress1);
 shippingAddressList.add(shippingAddress1);
 
 // Set shipping address list into transaction request.
-transactionRequest.setShippingAddress(shippingAddressList);
+transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
 ##  Setting Transaction Details
@@ -179,13 +180,13 @@ Sdk will throw error message in case you missed some information right before st
 Create instance of **TransactionRequest** class.
 
 ```Java
-TransactionRequest transactionRequest = new TransactionRequest(order id, amount);
-
-/*
-    where -
-    order id - unique order id for this transaction.
-    amount - amount to charge.
-*/
+TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TOTAL_AMOUNT);
+// Optional Parameters
+transactionRequest.setCustomerDetails(CUSTOMER_DETAILS);
+transactionRequest.setItemDetails(ITEM_DETAIL_LIST);
+transactionRequest.setBillInfoModel(BILL_INFO);
+transactionRequest.setBillingAddressArrayList(BILLING_ADDRESS_LIST);
+transactionRequest.setShippingAddressArrayList(SHIPPING_ADDRESS_LIST);
 ```
 
 ## Payment Methods
