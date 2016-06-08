@@ -1,4 +1,4 @@
-# UI Flow Overview
+# Overview
 
 In this flow sdk provides an UI to take required information from user to execute transaction.
 
@@ -9,7 +9,11 @@ To perform transaction using this, follow the steps given below:
 3. Specify which transaction method that is supported by merchant.
 4. Call the startPaymentUiFlow().
 
-## Customization
+# Usage
+
+After setup the SDK there are several customization that is optional for the user.
+
+## Theme Customization
 
 To set the color theme by using this code.
 
@@ -27,7 +31,7 @@ Also you can set the color primary in your theme in `styles.xml`.
 </style>
 ```
 
-To apply a Custom font
+To apply a Custom font, you can use this code.
 
 ```Java
 VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
@@ -62,23 +66,6 @@ veritransSDK.setSelectedPaymentMethods(supportedPaymentMethods);
 
 **Note** don't call any payment specific method in this flow, Sdk provides an UI to user with all available methods.
 
-here in this flow just set transaction request information to sdk and start payment flow using following code-
-
-```Java
-    if (transactionRequest != null && mVeritransSDK != null) {
-
-        // create transaction request information as shown above.
-        //set transaction information to sdk
-        mVeritransSDK.setTransactionRequest(transactionRequest);
-
-    // start ui flow using activity instance
-        mVeritransSDK.startPaymentUiFlow(activity);
-    }
-
-```
-
-This will start Payment flow if all information is valid.
-
 ## Adding external card scanner (Using Card.io library)
 
 We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
@@ -109,6 +96,28 @@ It is also only available in the UI flow mode.
 ## Starting UI Flow
 
 ### Payment Mode
+
+In this flow you **must** set transaction request information to SDK.
+
+```Java
+TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TRANSACTION_AMOUNT);
+veritransSDK.setTransactionRequest(transactionRequest);
+```
+
+If you support credit card payment, you must select one of three card click types.
+
+```
+transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, IS_SECURE);
+
+CARD_CLICK_TYPE - type of card use these resource strings:
+
+- R.string.card_click_type_one_click - for one click
+- R.string.card_click_type_two_click - for two click
+- R.string.card_click_type_none - for normal transaction
+
+IS_SECURE - set to true if using 3D secure
+```
+
 To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current activity instance.
 
 ```Java
