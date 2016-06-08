@@ -24,7 +24,7 @@ builder.setColorTheme("#COLORHEX);
 
 Also you can set the color primary in your theme in `styles.xml`.
 
-```
+```xml
 <!-- Base application theme. -->
 <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
     <item name="colorPrimary">@color/colorPrimary</item> 
@@ -76,18 +76,19 @@ You can add external card scanner using `ScanCardLibrary` implementation by foll
 
 Add this code block into your `build.gradle`.
 
-```
-compile 'id.co.veritrans:scancard:0.10.2'
+```groovy
+compile ('id.co.veritrans:scancard:0.10.2') {
+    exclude module: 'androidsdk'
+}
 ```
 
 ### Add `ExternalScanner` into your SDK initialization.
 
 Add this code block into your `build.gradle`.
 
-```
+```Java
 VeritransBuilder builder = new VeritransBuilder...
 builder.setExternalScanner(new ScanCard());
-...
 ```
 
 **Note**: The external scanner button will only be shown on Credit Card form if you set the external scanner.
@@ -108,7 +109,7 @@ veritransSDK.setTransactionRequest(transactionRequest);
 
 If you support credit card payment, you must select one of three card click types.
 
-```
+```Java
 transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, IS_SECURE);
 
 CARD_CLICK_TYPE - type of card use these resource strings:
