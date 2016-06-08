@@ -214,6 +214,9 @@ To implement credit card payment read [this wiki](https://github.com/veritrans/v
 To implement offers or promos for credit card read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards).
 
 ### Bank Transfer 
+
+To implement bank transfer payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
+
 ### Mandiri
 ### BCA Klikpay
 ### CIMB Click
