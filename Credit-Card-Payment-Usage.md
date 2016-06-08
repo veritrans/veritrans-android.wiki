@@ -1,0 +1,119 @@
+# Credit Card Payment
+
+Credit card payment has several steps to do the charging.
+
+1. Tokenize - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
+2. Charging - Use the token in step 1 to do the payment.
+
+## Card Type details
+
+There are **3 types** of flow for **credit card payments**.
+
+1. _One click_: Allows merchants to securely tokenize the credit card, and use it for transactions later, without users entering the card details again.
+2. _Two click_ : Allows merchants to securely tokenize the credit card and use it for the later transactions, with the user entering the CVV.
+3. _Normal_ : This is the simple case where user enters his credit card information every time a transaction is needed to be done.
+
+**Notes**
+
+* For 1) and 2) some API must be implemented on the Merchant server backend. See [Merchant Server Reference Implementation](https://github.com/veritrans/mobile-merchant-server) for more information.
+* These features are available on special MID's from Banks and may not be available to all merchants. We will go in detail about these flows ahead.
+* For **normal flow** we can do secure and Insecure way.
+    * Secure : With 3d secure validation.
+    * Insecure : Without 3d secure validation.
+* **One click** and **two click** can only be done in **secure** flow only(ie. 3DS validation)
+
+To set the card click type and the secure mode of the transaction use code below.
+
+```Java
+transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
+
+CARD_CLICK_TYPE - type of card use these resource strings:
+
+- R.string.card_click_type_one_click - for one click
+- R.string.card_click_type_two_click - for two click
+- R.string.card_click_type_none - for normal transaction
+
+IS_SECURE - set to true if using 3D secure
+```
+
+## Tokenize Credit Card Details
+
+Before doing the tokenize, you must setup the event bus subscriber to your calling class.
+ 
+We provide interface to make this easier. You just need to implement `TokenBusCallback` in your class.
+
+It contains four implemented methods onSuccess, onFailure and two general callback methods.
+
+```Java
+@Subscribe
+@Override
+public void onEvent(GetTokenSuccess event) {
+    // Success Event
+    TokenDetailsResponse response = event.getResponse();
+}
+
+@Subscribe
+@Override
+public void onEvent(GetSuccessFailedEvent event) {
+    // Failed Event
+    String errorMessage = event.getMessage();
+}
+```
+
+On success of get token api call, it will return token id and other parameters in `TokenDetailsResponse` in `event.getResponse()`.
+
+If secure flow is available then it will return redirect_url which will take user to web page for 3d secure validation.
+
+To start the tokenize call code below.
+
+```Java
+// CardTokenRequest class contains card details required for getting token.
+CardTokenRequest cardTokenRequest = new CardTokenRequest(cardNumber, cvv, month, year, veritransSDK.getClientKey());
+
+veritransSDK.getToken(cardTokenRequest);
+```
+
+## Payment(Charge) using Credit/Debit card
+
+Before doing the charging, you must setup the event bus subscriber to your calling class.
+ 
+We provide interface to make this easier. You just need to implement `TransactionBusCallback` in your class.
+
+It contains four implemented methods onSuccess, onFailure and two general callback methods.
+
+```Java
+@Subscribe
+@Override
+public void onEvent(TransactionSuccessEvent event) {
+    // Success Event
+}
+
+@Subscribe
+@Override
+public void onEvent(TransactionFailedEvent event) {
+    // Failed Event
+    String errorMessage = event.getMessage();
+}
+```
+
+To start the payment, call the following function.
+
+```Java
+// Setup the card payment details.
+CardTransfer transfer = new CardTransfer(
+                new CardPaymentDetails(
+                        BANK_NAME,
+                        TOKEN,
+                        IS_RECCURRING), // Set to true only on one click payment
+                new TransactionDetails(AMOUNT, TRANSACTION_ID),
+                itemDetailsList, // Set the item details list
+                biilingAddressList, // Set the billing address list
+                shippingAddressList, // Set the shipping address list
+                // Set customer details here
+                new CustomerDetails(FIRST_NAME, LAST_NAME, EMAIL_ADDRESS, PHONE_NUMBER)
+        );
+
+veritransSDK.paymentUsingCard(cardTransfer);
+```
+
+After successful transaction card information will be saved, if user permits. In TransactionResponse a *saved_token_id* field contains a new token that can be stored and reused in future transaction.
