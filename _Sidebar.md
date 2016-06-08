@@ -1,4 +1,4 @@
-# Veritrans SDK Wiki Guide
+# Veritrans SDK
 
 - [Core Flow](https://github.com/veritrans/veritrans-android/wiki/Core-Flow)
     - [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
