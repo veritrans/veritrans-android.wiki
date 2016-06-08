@@ -196,6 +196,10 @@ There are several payment methods supported by this SDK.
 
 To implement credit card payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage).
 
+### Offers for Credit Card
+
+To implement offers or promos for credit card read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards).
+
 ### Bank Transfer 
 ### Mandiri
 ### BCA Klikpay
