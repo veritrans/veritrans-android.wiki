@@ -1,0 +1,6 @@
+- [Core Flow](https://github.com/veritrans/veritrans-android/wiki/Core-Flow)
+    - [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
+        - [Offers or Promotions](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
+        - [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
+    - [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
+- [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
