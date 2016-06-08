@@ -48,7 +48,7 @@ To support all payment methods, just call this:
 ```Java
 // Do it after initialize the SDK
 VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
-veritransSDK.setSelectedPaymentMethods(PaymentMethods.getAllPaymentMethods(this));
+veritransSDK.setSelectedPaymentMethods(PaymentMethods.getAllPaymentMethods(APPLICATION_CONTEXT));
 ```
 
 Or customize supported payment methods by adding the static variable in `PaymentMethods` class into a list.
@@ -119,7 +119,7 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 
 IS_SECURE - set to true if using 3D secure
 ```
-
+For more information about transaction request please read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#setting-transaction-details).
 
 To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current activity instance.
 
