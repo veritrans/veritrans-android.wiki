@@ -6,8 +6,9 @@ To perform transaction using this, follow the steps given below:
 
 1. Setup SDK and customize it (optional).
 2. Set transaction request information to SDK.
-3. Specify which transaction method that is supported by merchant.
-4. Call the startPaymentUiFlow().
+3. Add event bus subscriber to capture finished transaction response.
+4. Specify which transaction method that is supported by merchant.
+5. Call the startPaymentUiFlow().
 
 # Usage
 
@@ -40,6 +41,36 @@ veritransSDK.setSemiBoldText("open_sans_semibold.ttf");
 veritransSDK.setBoldText("open_sans_bold.ttf");
 ```
 Note: open_sans_regular.ttf, open_sans_semibold.ttf, open_sans_bold.ttf is path of the custom font on the assets directory.
+
+## Event Bus Setup
+
+In your calling activity, just implement `TransactionFinishedCallback`. `@Subscribe` annotation must be added to implemented methods of `TransactionFinishedCallback`.
+
+To enable event bus subscription your activity will need to subscribe to `VeritransBusProvider`. Just add these line in your class.
+
+```Java
+// Subscribe to VeritransBusProvider
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    VeritransBusProvider.getInstance().register(this);
+}
+
+// Unsubscribe to VeritransBusProvider
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    VeritransBusProvider.getInstance().unregister(this);
+}
+
+// Implemented methods of TransactionFinishedCallback interface
+@Subscribe
+@Override
+public void onEvent(TransactionFinishedEvent transactionFinishedEvent) {
+    // Get the response
+    TransactionResponse response = transactionFinishedEvent.getResponse();
+}
+```
 
 ## Selecting Payment types
 
