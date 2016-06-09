@@ -77,7 +77,7 @@ You can add external card scanner using `ScanCardLibrary` implementation by foll
 Add this code block into your `build.gradle`.
 
 ```groovy
-compile ('id.co.veritrans:scancard:0.10.2') {
+compile ('id.co.veritrans:scancard:0.10.4') {
     exclude module: 'androidsdk'
 }
 ```
