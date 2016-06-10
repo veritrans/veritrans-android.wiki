@@ -15,7 +15,7 @@ The main difference between the core and UI flow is that
 
 * Get payment response -
   * In Core Flow - Use TransactionBusCallback(EventBus).
-  * In UI Flow - Use TransactionBusCallback (EventBus)
+  * In UI Flow - Use TransactionFinishedCallback (EventBus)
 
 * Payment Selection Method -
   * In Core Flow - Call paymentUsingXXX().
