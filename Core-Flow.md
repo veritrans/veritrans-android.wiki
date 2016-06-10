@@ -14,8 +14,8 @@ To perform transaction using core, follow the steps given below:
 The main difference between the core and UI flow is that
 
 * Get payment response -
-  * In Core Flow - Use TransactionCallback.
-  * In UI Flow - Use Broadcast Receiver.
+  * In Core Flow - Use TransactionBusCallback(EventBus).
+  * In UI Flow - Use TransactionBusCallback (EventBus)
 
 * Payment Selection Method -
   * In Core Flow - Call paymentUsingXXX().
