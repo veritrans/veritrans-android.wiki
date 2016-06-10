@@ -77,6 +77,49 @@ cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if u
 veritransSDK.getToken(cardTokenRequest);
 ```
 
+### Handle 3D Secure Authorization
+
+If you use secure mode when doing tokenize, you will get redirect URL on `GetTokenSuccessEvent`.
+
+To get the redirect URL, use following code.
+
+```Java
+String redirectUrl = getTokenSuccessEvent.getResponse().getRedirectUrl();
+```
+
+Then you need a webview with a custom client to capture redirect URL if the authorization was completed.
+
+For example:
+
+```Java
+// Setup a custom `WebViewClient` to capture completed 3D secure authorization
+class VeritransWebViewClient extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            view.loadUrl(url);
+            return true;
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            // Check if redirect URL has "/token/callback/" to ensure authorization was completed
+            if (url.contains("/token/callback/")) {
+               // Authorization was completed
+               // Handle the charging here
+            }
+        }
+
+        @Override
+        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+            super.onPageStarted(view, url, favicon);
+        }
+}
+
+// Set the VeritransWebViewClient on your WebView
+webView.setWebViewClient(new VeritransWebViewClient());
+```
+
 ## Payment(Charge) using Credit/Debit card
 
 Before doing the charging, you must setup the event bus subscriber to your calling class.
