@@ -163,4 +163,4 @@ CardTransfer transfer = new CardTransfer(
 veritransSDK.paymentUsingCard(cardTransfer);
 ```
 
-After successful transaction card information will be saved, if user permits. In TransactionResponse a *saved_token_id* field contains a new token that can be stored and reused in future transaction.
+After successful transaction card information will be saved, if user permits. In `TransactionResponse` a *saved_token_id* field contains a new token that can be stored and reused in future transaction.
