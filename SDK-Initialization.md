@@ -14,6 +14,7 @@ Or if you have defined the client key and in your `build.gradle` script just lik
 ```Java
 VeritransBuilder veritransBuilder = new VeritransBuilder(CONTEXT, BuildConfig.CLIENT_KEY, BuildConfig.BASE_URL);
 veritransBuilder.enableLog(true);   // enable logs for debugging purpose.
+veritransBuilder.setMerchantName(MERCHANT_NAME); // set merchant name
 veritransBuilder.buildSDK();
 
 - CONTEXT - Application context.
