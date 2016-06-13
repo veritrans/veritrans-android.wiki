@@ -6,6 +6,7 @@ Instantiate sdk after application finishes launching processes. This can be done
 // SDK initialization process
 VeritransBuilder veritransBuilder = new VeritransBuilder(context, VT_CLIENT_KEY, BASE_URL_MERCHANT);
 veritransBuilder.enableLog(true);   // enable logs for debugging purpose.
+veritransBuilder.setMerchantName(MERCHANT_NAME); // set merchant name
 veritransBuilder.buildSDK();
 ```
 
