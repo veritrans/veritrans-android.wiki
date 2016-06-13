@@ -87,9 +87,9 @@ Or customize supported payment methods by adding the static variable in `Payment
 ```Java
 // Customize the list
 List<PaymentMethodsModel> supportedPaymentMethods = new ArrayList<>();
-supportedPaymentMethods.add(PaymentMethods.CREDIT_CARD);
-supportedPaymentMethods.add(PaymentMethods.BANK_TRANSFER);
-supportedPaymentMethods.add(PaymentMethods.MANDIRI_BILL_PAYMENT);
+supportedPaymentMethods.add(PaymentMethods.getMethodCreditCard(CONTEXT));
+supportedPaymentMethods.add(PaymentMethods.getMethodBankTransfer(CONTEXT);
+supportedPaymentMethods.add(PaymentMethods.getMethodMandiriBill(CONTEXT);
 // Set supported payment methods
 VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
 veritransSDK.setSelectedPaymentMethods(supportedPaymentMethods);
