@@ -9,9 +9,9 @@ Add the following into your _build.gradle_
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:androidsdk:0.10.5-SANDBOX'
+    compile 'id.co.veritrans:androidsdk:0.10.7-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:androidsdk:0.10.5'
+    compile 'id.co.veritrans:androidsdk:0.10.7'
 }
 ```
 
