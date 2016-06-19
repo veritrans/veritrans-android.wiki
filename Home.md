@@ -1,5 +1,5 @@
 # Veritrans SDK Wiki Guide
-
+-[Getting started](https://github.com/veritrans/veritrans-android/wiki/Getting-started-with-the-Veritrans-SDK)
 - [SDK Installation](https://github.com/veritrans/veritrans-android/wiki/SDK-Installation)
 - [SDK Initialization] (https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization)
 - [Core Flow](https://github.com/veritrans/veritrans-android/wiki/Core-Flow)
