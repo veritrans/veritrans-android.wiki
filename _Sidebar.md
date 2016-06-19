@@ -1,6 +1,6 @@
 # Veritrans SDK
 
-- [Mobile SDK overview] (https://github.com/veritrans/veritrans-android/wiki/Overview)
+- [Mobile SDK overview] (https://github.com/veritrans/veritrans-android/wiki/Getting-started-with-the-Veritrans-SDK)
 - [SDK Installation](https://github.com/veritrans/veritrans-android/wiki/SDK-Installation)
 - [SDK Initialization] (https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization)
 - [Core Flow](https://github.com/veritrans/veritrans-android/wiki/Core-Flow)
