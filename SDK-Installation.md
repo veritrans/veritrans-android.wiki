@@ -46,6 +46,7 @@ Add this code block into your `build.gradle`.
 
 #### Add `ExternalScanner` into your SDK initialization.
 this external scanner can be used by following [initialization guide](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization)
+
 **Note**: The external scanner button will only be shown on Credit Card form if you set the external scanner.
 It is also only available in the UI flow mode.
 
