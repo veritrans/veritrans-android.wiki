@@ -27,12 +27,15 @@ dependencies {
 }
 ```
 if you are using uniFLOW, you can use the credit/debit card scanner SDK we have provided, by following
+```groovy
 dependencies {
   //..other dependencies
    compile ('id.co.veritrans:scancard:0.10.10'){
       exclude module:'uiflow'
    }
 }
+```
+
 Following bintray repository needs to be added to your repository section in _build.gradle_
 
 ```groovy
