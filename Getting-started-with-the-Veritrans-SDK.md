@@ -35,7 +35,8 @@ This is how the Mobile SDK works
 8. Bank Transfer   - Support payment using Permata Virtual Account.
 9. Mandiri Bill Payment
 10. Indomaret - Payment via convineience Stores
-
+11. BCA Klikpay
+12. KlikBCA
 ### Other features
 1. Offers - supports offers like BIN Promos, Discounts , Installments  etc.
 2. Register Card : Securely store the credit card tokens with the merchants for seamless payment experience
