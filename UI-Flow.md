@@ -96,35 +96,6 @@ veritransSDK.setSelectedPaymentMethods(supportedPaymentMethods);
 ```
 
 **Note** don't call any payment specific method in this flow, Sdk provides an UI to user with all available methods.
-
-## Adding external card scanner (Using Card.io library)
-
-We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
-
-You can add external card scanner using `ScanCardLibrary` implementation by following these steps.
-
-### Setup `ScanCardLibrary` in `build.gradle`.
-
-Add this code block into your `build.gradle`.
-
-```groovy
-compile ('id.co.veritrans:scancard:0.10.5') {
-    exclude module: 'androidsdk'
-}
-```
-
-### Add `ExternalScanner` into your SDK initialization.
-
-Add this code block into your `build.gradle`.
-
-```Java
-VeritransBuilder builder = new VeritransBuilder...
-builder.setExternalScanner(new ScanCard());
-```
-
-**Note**: The external scanner button will only be shown on Credit Card form if you set the external scanner.
-It is also only available in the UI flow mode.
-
 ## Starting UI Flow
 
 There are two modes of UI flow. 
