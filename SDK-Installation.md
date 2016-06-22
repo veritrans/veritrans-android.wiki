@@ -9,9 +9,9 @@ Add one of SDK codeflow installation following into your _build.gradle_
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:coreflow:0.10.10-SANDBOX'
+    compile 'id.co.veritrans:coreflow:0.10.11-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:coreflow:0.10.10'
+    compile 'id.co.veritrans:coreflow:0.10.11'
 }
 ```
 
@@ -21,9 +21,9 @@ Add one of SDK uiflow installation following into your _build.gradle_
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:uiflow:0.10.10-SANDBOX'
+    compile 'id.co.veritrans:uiflow:0.10.11-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:uiflow:0.10.10'
+    compile 'id.co.veritrans:uiflow:0.10.11'
 }
 ```
 
