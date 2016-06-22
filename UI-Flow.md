@@ -11,28 +11,11 @@ To perform transaction using this, follow the steps given below:
 5. Call the startPaymentUiFlow().
 
 # Usage
-
-After setup the SDK there are several customization that is optional for the user.
+besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
 
 ## Theme Customization
 
-To set the color theme by using this code.
-
-```Java
-VeritransBuilder builder = new VeritransBuilder...
-builder.setColorTheme("#COLORHEX);
-```
-
-Also you can set the color primary in your theme in `styles.xml`.
-
-```xml
-<!-- Base application theme. -->
-<style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-    <item name="colorPrimary">@color/colorPrimary</item> 
-</style>
-```
-
-To apply a Custom font, you can use this code.
+To apply Custom fonts, you can use this code.
 
 ```Java
 VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
@@ -42,6 +25,14 @@ veritransSDK.setBoldText("open_sans_bold.ttf");
 ```
 Note: open_sans_regular.ttf, open_sans_semibold.ttf, open_sans_bold.ttf is path of the custom font on the assets directory.
 
+Also you can set the color primary in your theme in `styles.xml`.
+
+```xml
+<!-- Base application theme. -->
+<style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <item name="colorPrimary">@color/colorPrimary</item> 
+</style>
+```
 ## Event Bus Setup
 
 In your calling activity, just implement `TransactionFinishedCallback`. `@Subscribe` annotation must be added to implemented methods of `TransactionFinishedCallback`.
