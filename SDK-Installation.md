@@ -26,7 +26,7 @@ dependencies {
     compile 'id.co.veritrans:uiflow:0.10.10'
 }
 ```
-if you are using uniFLOW, you can use the credit/debit card scanner SDK we have provided, by following
+if you are using UIFlow, you can use the credit/debit card scanner SDK we have provided, by following
 ```groovy
 dependencies {
   //..other dependencies
