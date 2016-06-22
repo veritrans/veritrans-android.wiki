@@ -3,15 +3,27 @@
 We publish our SDK to [bintray repository](www.bintray.com). Please add bintray in your repository list(as below)
 
 ## Gradle Setup
-
-Add the following into your _build.gradle_
+### CoreFlow SDK Initiation
+Add one of SDK codeflow installation following into your _build.gradle_
 
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:androidsdk:0.10.8-SANDBOX'
+    compile 'id.co.veritrans:coreflow:0.10.10-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:androidsdk:0.10.8'
+    compile 'id.co.veritrans:coreflow:0.10.10'
+}
+```
+
+### UIFlow SDK Initiation
+Add one of SDK uiflow installation following into your _build.gradle_
+
+```groovy
+dependencies {
+    // For using the Veritrans Sandbox
+    compile 'id.co.veritrans:uiflow:0.10.10-SANDBOX'
+    // For using the Veritrans Production
+    compile 'id.co.veritrans:uiflow:0.10.10'
 }
 ```
 
