@@ -1,8 +1,6 @@
 
 ## Overview
-Veritrans SDK is an android library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
-
-Please keep in mind that [VTAndroidLib](https://github.com/veritrans/vt-Androidlib) a different library than the current Veritrans SDK, and is not considered depricated and we provide no backward compatibility.
+Veritrans SDK is an library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
 
 ### Transaction Flow
 
@@ -16,8 +14,8 @@ There are three/four parties involved in the payment process for making a paymen
 
 This is how the Mobile SDK works
 
-1. *Click Pay*: Customers enter credit card details on your mobile application, and press the button `PAY` to complete the payment.
-2. *Sending data*: When customers press the button `PAY`, our mobile SDK will incorporate sensitive credit card information with a key client. The combined data is sent to the Veritrans server that is exchanged into *onetime-token* ( "token").
+1. **Click Pay**: Customers enter credit card details on your mobile application, and press the button `PAY` to complete the payment.
+2. **Sending data**: When customers press the button `PAY`, our mobile SDK will incorporate sensitive credit card information with a key client. The combined data is sent to the Veritrans server that is exchanged into *onetime-token* ( "token").
 3. **Getting Token**: Veritrans Token will return the application to customers android phone. Token will be valid for **3 minutes** at a regular credit card transactions and **10 minutes** if the feature is 3D Secure is used. Token cannot be used again if the expired time was passed.
 4. **Sending Token**: Then Token is sent to merchant server. Please note, merchant will only receive a token in as the exchange for credit card details. **Merchant should not store or process information from credit cards**. This ensures that the merchant is PCI-DSS compliant.
 5. **Request Charge**: Merchant server requests a charge transaction to Veritrans using Token plus some other information (example: customer details, product details, address).
@@ -32,11 +30,12 @@ This is how the Mobile SDK works
 5. BBM Money -
 6. Indosat Dompetku -
 7. Mandiri e-Cash  -
-8. Bank Transfer   - Support payment using Permata Virtual Account.
+8. Bank Transfer   - Support payment using Permata Virtual Account and BCA Virtual Account.
 9. Mandiri Bill Payment
-10. Indomaret - Payment via convineience Stores
+10. Indomaret - Payment via convenience Stores
 11. BCA Klikpay
 12. KlikBCA
+
 ### Other features
 1. Offers - supports offers like BIN Promos, Discounts , Installments  etc.
 2. Register Card : Securely store the credit card tokens with the merchants for seamless payment experience
