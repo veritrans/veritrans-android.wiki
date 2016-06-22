@@ -3,7 +3,7 @@
 We publish our SDK to [bintray repository](www.bintray.com). Please add bintray in your repository list(as below)
 
 ## Gradle Setup
-### CoreFlow SDK Initiation
+### CoreFlow SDK Installation
 Add one of SDK codeflow installation following into your _build.gradle_
 
 ```groovy
@@ -15,7 +15,7 @@ dependencies {
 }
 ```
 
-### UIFlow SDK Initiation
+### UIFlow SDK Installation
 Add one of SDK uiflow installation following into your _build.gradle_
 
 ```groovy
@@ -68,4 +68,4 @@ This can be skipped since gradle build will automatically add these permissions.
 
 ## Setup Proguard Rules
 
-To be written.
+Merchants don't need to add any proguard rules to their app. This SDK will automatically add the rules when merchant enable the proguard build.
