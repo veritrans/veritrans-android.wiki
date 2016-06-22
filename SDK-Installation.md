@@ -39,7 +39,7 @@ Add this code block into your `build.gradle`.
 
 ```groovy
   //..other dependencies
-   compile ('id.co.veritrans:scancard:0.10.10'){
+   compile ('id.co.veritrans:scancard:0.10.11'){
       exclude module:'uiflow'
    }
 ```
