@@ -26,15 +26,30 @@ dependencies {
     compile 'id.co.veritrans:uiflow:0.10.10'
 }
 ```
-if you are using UIFlow, you can use the credit/debit card scanner SDK we have provided, by following
+
+### Adding external card scanner (Using Card.io library)
+
+We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
+
+You can add external card scanner using `ScanCardLibrary` implementation by following these steps.
+
+#### Setup `ScanCardLibrary` in `build.gradle`.
+
+Add this code block into your `build.gradle`.
+
 ```groovy
-dependencies {
   //..other dependencies
    compile ('id.co.veritrans:scancard:0.10.10'){
       exclude module:'uiflow'
    }
-}
 ```
+
+#### Add `ExternalScanner` into your SDK initialization.
+this external scanner can be used by following [initialization guide](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization)
+**Note**: The external scanner button will only be shown on Credit Card form if you set the external scanner.
+It is also only available in the UI flow mode.
+
+if you are using UIFlow, you can use the credit/debit card scanner SDK we have provided, by following
 
 Following bintray repository needs to be added to your repository section in _build.gradle_
 
