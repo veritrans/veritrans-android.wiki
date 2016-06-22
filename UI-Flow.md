@@ -115,17 +115,17 @@ IS_SECURE - set to true if using 3D secure
 ```
 For more information about transaction request please read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#setting-transaction-details).
 
-To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current activity instance.
+To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current context.
 
 ```Java
-// start ui flow using activity instance
-mVeritransSDK.startPaymentUiFlow(activity);
+// start ui flow using activity context
+mVeritransSDK.startPaymentUiFlow(context);
 ```
 
 ### Register Card Mode
-To use default UI of Registering Card, you can call `startRegisterCardUIFlow` using current activity instance.
+To use default UI of Registering Card, you can call `startRegisterCardUIFlow` using current context.
 
 ```Java
-// start ui flow using activity instance
-mVeritransSDK.startRegisterCardUIFlow(activity);
+// start ui flow using activity context
+mVeritransSDK.startRegisterCardUIFlow(context);
 ```
