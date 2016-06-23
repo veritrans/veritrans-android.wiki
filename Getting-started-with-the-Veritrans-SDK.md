@@ -1,12 +1,12 @@
 
 ## Overview
-Veritrans SDK is an library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
+Veritrans SDK is a library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
 
 ### Transaction Flow
 
 ![Transaction Flow Figure](http://docs.veritrans.co.id/images/vtdirect-mobile-flow.png "Transaction Flow Figure")
 
-There are three/four parties involved in the payment process for making a payment:
+There are four parties involved in the payment process for making a payment:
 * Merchant
 * Customers
 * Veritrans(Payment Processor)
@@ -37,7 +37,7 @@ This is how the Mobile SDK works
 12. KlikBCA
 
 ### Other features
-1. Offers - supports offers like BIN Promos, Discounts , Installments  etc.
+1. Offers - supports offers like BIN Promos, Discounts , Installments,  etc.
 2. Register Card : Securely store the credit card tokens with the merchants for seamless payment experience
 
 
