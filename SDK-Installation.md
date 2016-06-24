@@ -3,6 +3,17 @@
 We publish our SDK to [bintray repository](www.bintray.com). Please add bintray in your repository list(as below)
 
 ## Gradle Setup
+
+Following bintray repository needs to be added to your repository section in _build.gradle_
+
+```groovy
+repositories {
+    jcenter()
+        // Add the midtrans repository into the list of repositories
+        maven { url "http://dl.bintray.com/pt-midtrans/maven" }
+    }
+```
+
 ### CoreFlow SDK Installation
 Add one of SDK codeflow installation following into your _build.gradle_
 
@@ -31,35 +42,13 @@ dependencies {
 
 We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
 
-You can add external card scanner using `ScanCardLibrary` implementation by following these steps.
-
-#### Setup `ScanCardLibrary` in `build.gradle`.
-
-Add this code block into your `build.gradle`.
+You can add external card scanner using `ScanCardLibrary` implementation by adding this code block into your `build.gradle`.
 
 ```groovy
-  //..other dependencies
+   //..other dependencies
    compile ('id.co.veritrans:scancard:0.10.11'){
-      exclude module:'uiflow'
+      exclude module: 'uiflow'
    }
-```
-
-#### Add `ExternalScanner` into your SDK initialization.
-this external scanner can be used by following [initialization guide](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization)
-
-**Note**: The external scanner button will only be shown on Credit Card form if you set the external scanner.
-It is also only available in the UI flow mode.
-
-if you are using UIFlow, you can use the credit/debit card scanner SDK we have provided, by following
-
-Following bintray repository needs to be added to your repository section in _build.gradle_
-
-```groovy
-repositories {
-    jcenter()
-        // Add the midtrans repository into the list of repositories
-        maven { url "http://dl.bintray.com/pt-midtrans/maven" }
-    }
 ```
 
 ## Product Flavor Definition (Optional)
