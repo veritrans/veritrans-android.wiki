@@ -14,4 +14,5 @@
     - [Mandiri Billpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage)
     - [Epay BRI](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage)
     - [CIMB Clicks](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage)
+    - [Indosat Dompetku](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
