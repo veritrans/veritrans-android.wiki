@@ -15,4 +15,5 @@
     - [Epay BRI](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage)
     - [CIMB Clicks](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage)
     - [Indosat Dompetku](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage)
+    - [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
