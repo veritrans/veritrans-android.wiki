@@ -12,4 +12,5 @@
     - [BCA Klikpay](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage)
     - [Mandiri Clickpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage)
     - [Mandiri E-Cash](https://github.com/veritrans/veritrans-android/wiki/Mandiri-E-Cash-Payment-Usage)
+    - [Mandiri Billpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
