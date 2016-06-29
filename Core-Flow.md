@@ -201,6 +201,12 @@ transactionRequest.setBillingAddressArrayList(BILLING_ADDRESS_LIST);
 transactionRequest.setShippingAddressArrayList(SHIPPING_ADDRESS_LIST);
 ```
 
+Then set the `transactionRequest` into `VeritransSDK` instance.
+
+```Java
+VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
+```
+
 ## Payment Methods
 
 There are several payment methods supported by this SDK. 
