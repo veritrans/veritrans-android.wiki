@@ -27,14 +27,13 @@ This is how the Mobile SDK works
 2. Mandiri ClickPay -
 3. CIMB Clicks -
 4. ePay BRI  -
-5. BBM Money -
-6. Indosat Dompetku -
-7. Mandiri e-Cash  -
-8. Bank Transfer   - Support payment using Permata Virtual Account and BCA Virtual Account.
-9. Mandiri Bill Payment
-10. Indomaret - Payment via convenience Stores
-11. BCA Klikpay
-12. KlikBCA
+5. Indosat Dompetku -
+6. Mandiri e-Cash  -
+7. Bank Transfer   - Support payment using Permata Virtual Account and BCA Virtual Account.
+8. Mandiri Bill Payment
+9. Indomaret - Payment via convenience Stores
+10. BCA Klikpay
+11. KlikBCA
 
 ### Other features
 1. Offers - supports offers like BIN Promos, Discounts , Installments,  etc.
