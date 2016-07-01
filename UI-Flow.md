@@ -46,9 +46,9 @@ Then to ensure this replace library theme, please add these lines into your `And
         tools:replace="android:theme">
 ```
 
-You also can add a logo into our UI flow.
+You also can embed your logo into our UI flow.
 
-In your builder please use `setMerchantLogoResourceId` to set your logo's resource identifier.
+In your `SdkUIFlowBuilder` please use `setMerchantLogoResourceId` to set your logo's resource identifier (You must have your logo at `res/drawable` directory).
 
 ```Java
             VeritransSDK veritransSDK = new SdkUIFlowBuilder(this, BuildConfig.CLIENT_KEY, BuildConfig.BASE_URL)
