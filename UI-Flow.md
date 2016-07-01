@@ -30,9 +30,35 @@ Also you can set the color primary in your theme in `styles.xml`.
 ```xml
 <!-- Base application theme. -->
 <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-    <item name="colorPrimary">@color/colorPrimary</item> 
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorButtonNormal">@color/colorButton</item>
 </style>
 ```
+
+Then to ensure this replace library theme, please add these lines into your `AndroidManifest.xml` application tag.
+
+```xml
+<application
+        ...
+        android:theme="AppTheme"
+        tools:replace="android:theme">
+```
+
+You also can add a logo into our UI flow.
+
+In your builder please use `setMerchantLogoResourceId` to set your logo's resource identifier.
+
+```Java
+            VeritransSDK veritransSDK = new SdkUIFlowBuilder(this, BuildConfig.CLIENT_KEY, BuildConfig.BASE_URL)
+                    .setUIFlow(new UIFlow())// initialization uiflow mode
+                    .setExternalScanner(new ScanCard()) // initialization for using external scancard
+                    .enableLog(true)
+                    .setMerchantLogoResourceId(R.drawable.MERCHANT_LOGO_ID)
+                    .buildSDK();
+```
+
 ## Event Bus Setup
 
 In your calling activity, just implement `TransactionFinishedCallback`. `@Subscribe` annotation must be added to implemented methods of `TransactionFinishedCallback`.
