@@ -53,9 +53,12 @@ You can add external card scanner using `ScanCardLibrary` implementation by addi
 
 ## Product Flavor Definition (Optional)
 
-Add the Merchant server URL and the Veritrans client Key in the configuration into your _build.gradle_ file 
+Add the Merchant server URL (`MERCHANT_BASE_URL`) and the Veritrans client key (`CLIENT_KEY`) in the MAP configuration into your _build.gradle_ file.
 
-(Note: We have different CLIENT_KEY values for *sandbox* and *production* so it's better if you have two flavors in `build.gradle` script and define them here.)
+Note: 
+
+- **MERCHANT_BASE_URL** (`PRODUCTION` AND/OR `SANBDOX`) is merchant API endpoint that implemented basic requirement of [merchant server reference](https://github.com/veritrans/mobile-merchant-server).
+- We have different `CLIENT_KEY` values for `SANDBOX` and `PRODUCTION` so it's better if you have two flavors in `build.gradle` script and define them here.
 
 ```groovy
 productFlavors {
