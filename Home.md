@@ -17,3 +17,4 @@
     - [Indosat Dompetku](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage)
     - [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
+- [FAQ](https://github.com/veritrans/veritrans-android/wiki/Frequently-Asked-Questions)
