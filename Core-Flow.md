@@ -1,5 +1,4 @@
-# Overview
-
+## Core flow
 This flow assumes that the App Developer implements the User interface necessary for receiving user inputs to and library only provides the payments infrastructure.
 
 
