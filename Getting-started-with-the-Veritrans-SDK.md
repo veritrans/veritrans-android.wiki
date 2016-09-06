@@ -23,17 +23,18 @@ This is how the Mobile SDK works
 7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
 
 ### Payment types Supported
-1. Credit/Debit - Support for making payments via credit cards and or debit cards using our one-click or two-clicks feature
-2. Mandiri ClickPay -
-3. CIMB Clicks -
-4. ePay BRI  -
-5. Indosat Dompetku -
-6. Mandiri e-Cash  -
-7. Bank Transfer   - Support payment using Permata Virtual Account and BCA Virtual Account.
-8. Mandiri Bill Payment
+1. Credit/Debit Cards - Support for making payments via credit cards and or debit cards using our `two-clicks` feature. We support `Visa`, `Mastercard`, `American Express` and `JCB`
+2. [Mandiri ClickPay](http://www.bankmandiri.co.id/article/faq-ib.aspx)
+3. [CIMB Clicks](https://www.cimbclicks.co.id/)
+4. [ePay BRI](http://e-pay.bri.co.id/)
+5. [Indosat Dompetku](https://plus.dompetku.com/)
+6. [Mandiri e-Cash](http://mandiriecash.co.id/home/)
+7. Bank Transfer - Support payment using Permata Virtual Account and BCA Virtual Account.
+8. [Mandiri Bill Payment](http://www.bankmandiri.co.id/article/BillPayment.asp)
 9. Indomaret - Payment via convenience Stores
-10. BCA Klikpay
-11. KlikBCA
+10. [BCA Klikpay](https://klikpay.klikbca.com/)
+11. [KlikBCA](http://www.klikbca.com/)
+12. Kiosan
 
 ### Other features
 1. Offers - supports offers like BIN Promos, Discounts , Installments,  etc.
@@ -41,6 +42,7 @@ This is how the Mobile SDK works
 
 
 ### Supported Modes
+
 1. *UI flow* (Recommended) : We provide the drop in User interface for making transactions on all the payment types supported by Veritrans. Watch the [video](link) for the default UI flow example. 
 2. *Core flow* : We provide an API only implementation for all payment types, This allows users to `Bring your own UI` to the mobile App. 
 
@@ -56,9 +58,9 @@ This is how the Mobile SDK works
 
 * There are 2 seperate keys *CLIENT_KEY* and *SERVER_KEY* (available on [MAP](https://my.veritrans.co.id))
   * CLIENT_KEY is used for tokenizing the credit card. It can only be used from the Client(mobile device)
-  * SERVER_KEY is *not* to be used from the Device, all API requests that use the SERVER_KEY need to be made from the Merchant Server.
+  * SERVER_KEY is used for acquiring the token from the Veritrans server. It is *not* to be used from the device, all API requests that use the SERVER_KEY need to be made from the Merchant Server.
 * We use strong encryption for making connections to Merchant server, please make sure it has valid https Certificate.
-* Please be careful logging payment related information to the Logs(especialy when using Core flow).
+* Please be careful logging payment related information to the logs(especialy when using Core flow).
 
 
 Following are  configurable parameters of sdk that can be used while performing transaction -
