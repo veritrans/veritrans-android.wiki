@@ -1,6 +1,5 @@
-# Overview 
 
-Instantiate sdk after application finishes launching processes. This can be done on Application class or your Main Activity class then call it at `onCreate` method.
+Instantiate the sdk after application finishes launching processes. This can be done on `Application` class or your Main Activity class then call it at `onCreate` method.
 
 ## Coreflow Initialization
 coreflow sdk initialization is done by implement the SdkCoreFlowBuilder
