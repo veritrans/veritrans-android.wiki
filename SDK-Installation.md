@@ -1,6 +1,6 @@
 We publish our SDK to [bintray repository](www.bintray.com). Please add bintray in your repository list(as below)
 
-## Gradle Setup
+### Gradle Setup
 
 Following bintray repository needs to be added to your repository section in _build.gradle_
 
@@ -12,7 +12,7 @@ repositories {
     }
 ```
 
-### CoreFlow SDK Installation
+#### CoreFlow SDK Installation
 Add one of SDK codeflow installation following into your _build.gradle_
 
 ```groovy
@@ -24,7 +24,7 @@ dependencies {
 }
 ```
 
-### UIFlow SDK Installation
+#### UI Flow SDK Installation
 Add one of SDK uiflow installation following into your _build.gradle_
 
 ```groovy
@@ -36,7 +36,7 @@ dependencies {
 }
 ```
 
-### Adding external card scanner (Using Card.io library)
+#### Adding external card scanner (Using Card.io library)
 
 We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
 
@@ -49,7 +49,7 @@ You can add external card scanner using `ScanCardLibrary` implementation by addi
    }
 ```
 
-## Product Flavor Definition (Optional)
+### Product Flavor Definition (Optional)
 
 Add the Merchant server URL (`MERCHANT_BASE_URL`) and the Veritrans client key (`CLIENT_KEY`) in the MAP configuration into your _build.gradle_ file.
 
@@ -71,7 +71,7 @@ productFlavors {
 }
 ```
 
-## Modify Manifest (Optional)
+### Modify Manifest (Optional)
 
 This can be skipped since gradle build will automatically add these permissions.
 
@@ -81,6 +81,6 @@ This can be skipped since gradle build will automatically add these permissions.
 ```
 
 
-## Setup Proguard Rules
+### Proguard Rules
 
 Merchants don't need to add any proguard rules to their app. This SDK will automatically add the rules when merchant enable the proguard build.
