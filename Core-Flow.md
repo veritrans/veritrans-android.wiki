@@ -205,16 +205,3 @@ Then set the `transactionRequest` into `VeritransSDK` instance.
 VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
 ```
 
-### Payment Methods
-
-There are several payment methods supported by this SDK. 
-
-#### Credit Card
-
-To implement credit card payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage).
-
-There are some optional features for Credit Card Payment.
-
-- [Offers or Promotion](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
-- [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
-
