@@ -1,4 +1,3 @@
-## Core flow
 This flow assumes that the App Developer implements the User interface necessary for receiving user inputs to and library only provides the payments infrastructure.
 
 
@@ -8,7 +7,7 @@ To perform transaction using core, follow the steps given below:
 2. Setup event bus handler to catch the transaction results.
 3. Call the implemented method of the desired payment mode.
 
-## Differences between core flow and the UI flow.
+### Differences between core flow and the UI flow.
 
 The main difference between the core and UI flow is that
 
@@ -20,11 +19,11 @@ The main difference between the core and UI flow is that
   * In Core Flow - Call paymentUsingXXX().
   * In UI Flow - Call startPaymentUiFlow() to see all specified payment methods.
 
-## Usage 
+### Usage 
 
-### Setup Event Bus
+#### Setup Event Bus
 
-#### Using Event Bus
+##### Using Event Bus
 
 This SDK using Event Bus implementation which don't require activity as a parameter. Instead, you need to register your subscribed class using `Event Bus`.
 
@@ -92,11 +91,11 @@ public void onEvent(TransactionFailedEvent event) {
 
 **Note**: Need to add `@Subscribe` annotation on implemented methods above.
 
-### Common request information
+#### Common request information
 
 These are common parameters which are required in all types of transaction.
 
-#### Set customer details 
+##### Set customer details 
 
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
@@ -106,7 +105,7 @@ CustomerDetails customer = new CustomerDetails(String firstName, String lastName
 transactionRequest.setCustomerDetails(customer);
 ```
 
-#### Set Item details
+##### Set Item details
 
 **ItemDetails** class holds information about item purchased by user. TransactionRequest takes an array list of item details. To set this in TransactionRequest use following code -
 
@@ -123,7 +122,7 @@ itemDetailsList.add(itemdetails2);
 transactionRequest.setItemDetails(itemDetailsList);
 ```
 
-#### Set Billing Address
+##### Set Billing Address
 
 **BillingAddress** class holds information about billing. TransactionRequest takes an array list of billing details. To set this in TransactionRequest use following code -
 
@@ -141,7 +140,7 @@ billingAddressList.add(billingAddress2);
 transactionRequest.setBillingAddressArrayList(billingAddressList);
 ```
 
-#### Set Shipping Address
+##### Set Shipping Address
 
 **ShippingAddress** class holds information about shipping address. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
 
@@ -159,7 +158,7 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-#### Set Bill Info 
+##### Set Bill Info 
 
 **BillInfoModel** class holds information about billing information that will be shown at billing details.
 
@@ -171,7 +170,7 @@ BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
 transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
-###  Setting Transaction Details
+####  Setting Transaction Details
 
 Set required transaction information to sdk instance.
 
@@ -206,11 +205,11 @@ Then set the `transactionRequest` into `VeritransSDK` instance.
 VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
 ```
 
-## Payment Methods
+### Payment Methods
 
 There are several payment methods supported by this SDK. 
 
-### Credit Card
+#### Credit Card
 
 To implement credit card payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage).
 
@@ -219,42 +218,3 @@ There are some optional features for Credit Card Payment.
 - [Offers or Promotion](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
 - [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
 
-### Bank Transfer 
-
-To implement bank transfer payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage).
-
-### KlikBCA
-
-To implement KlikBCA payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage).
-
-### BCA Klikpay
-
-To implement BCA Klikpay payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage).
-
-### Mandiri Clickpay
-
-To implement Mandiri Click payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage).
-
-### Mandiri E-Cash
-
-To implement Mandiri E-Cash payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-E-Cash-Payment-Usage).
-
-### Mandiri Bill
-
-To implement Mandiri Bill payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage).
-
-### Epay BRI
-
-To implement Epay BRI payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage).
-
-### CIMB Clicks
-
-To implement CIMB Clicks payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage).
-
-### Indosat Dompetku
-
-To implement Indosat Dompetku payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage).
-
-### Indomaret
-
-To implement Indomaret payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage).
