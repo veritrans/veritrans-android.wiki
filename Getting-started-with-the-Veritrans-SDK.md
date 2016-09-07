@@ -1,5 +1,4 @@
 
-## Overview
 Veritrans SDK is a library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
 
 ### Transaction Flow
