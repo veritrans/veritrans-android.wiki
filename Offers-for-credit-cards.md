@@ -1,4 +1,3 @@
-# Overview
 
 Offers allows merchants to provide special discounts and offers to the consumers for using cards from a specific bank(also called BIN Promos)
 
