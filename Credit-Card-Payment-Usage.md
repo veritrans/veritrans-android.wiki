@@ -2,14 +2,14 @@
 
 Credit card payment has several steps to do the charging.
 
-1. Tokenize - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
-2. Charging - Use the token in step 1 to do the payment.
+1. _Tokenize_ - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
+2. _Charging_ - Use the token in step 1 to do the payment.
 
 ## Card Type details
 
 There are **3 types** of flow for **credit card payments**.
 
-1. _One click_: Allows merchants to securely tokenize the credit card, and use it for transactions later, without users entering the card details again.
+1. _One click_ : Allows merchants to securely tokenize the credit card, and use it for transactions later, without users entering the card details again.
 2. _Two click_ : Allows merchants to securely tokenize the credit card and use it for the later transactions, with the user entering the CVV.
 3. _Normal_ : This is the simple case where user enters his credit card information every time a transaction is needed to be done.
 
@@ -37,30 +37,21 @@ IS_SECURE - set to true if using 3D secure
 ```
 
 ## Tokenize Credit Card Details
-
-Before doing the tokenize, you must setup the event bus subscriber to your calling class.
- 
-We provide interface to make this easier. You just need to implement `TokenBusCallback` in your class.
-
-It contains four implemented methods onSuccess, onFailure and two general callback methods.
+We provide interface to make tokenize.. You  need to implement `CardTokenCallback` when make a tokenize to get card token.
+It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
 
 ```Java
-@Subscribe
-@Override
-public void onEvent(GetTokenSuccess event) {
-    // Success Event
-    TokenDetailsResponse response = event.getResponse();
-}
+public interface CardTokenCallback {
 
-@Subscribe
-@Override
-public void onEvent(GetSuccessFailedEvent event) {
-    // Failed Event
-    String errorMessage = event.getMessage();
+    public void onSuccess(TokenDetailsResponse response);
+
+    public void onFailure(TokenDetailsResponse response, String reason);
+
+    public void onError(Throwable error);
 }
 ```
 
-On success of get token api call, it will return token id and other parameters in `TokenDetailsResponse` in `event.getResponse()`.
+On success of get token api call, it will return token id and other parameters in `TokenDetailsResponse` response.
 
 If secure flow is available then it will return redirect_url which will take user to web page for 3d secure validation.
 
@@ -68,23 +59,38 @@ To start the tokenize call code below.
 
 ```Java
 // CardTokenRequest class contains card details required for getting token.
-CardTokenRequest cardTokenRequest = new CardTokenRequest(cardNumber, cvv, month, year, veritransSDK.getClientKey());
+CardTokenRequest cardTokenRequest = new CardTokenRequest(cardNumber, cvv, month, year, midtransSDK.getClientKey());
 // Optional mode
 cardTokenRequest.setIsSaved(true); // Set to true if this token will be used later (one click or two click)
 cardTokenRequest.setTwoClick(true); // Set to true if using two click
-cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click 
+cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click
 // Start the tokenize
-veritransSDK.getToken(cardTokenRequest);
+MidtransSDK.getInstance().getCardToken(cardTokenRequest, new CardTokenCallback() {
+    @Override
+    public void onSuccess(TokenDetailsResponse response) {
+        //actionGetCardTokenSuccess(response);
+    }
+
+    @Override
+    public void onFailure(TokenDetailsResponse response, String reason) {
+        //actionGetCardTokenFailure(response, reason);
+    }
+
+    @Override
+    public void onError(Throwable error) {
+        //actionGetCardTokenError(error);
+    }
+});
 ```
 
 ### Handle 3D Secure Authorization
 
-If you use secure mode when doing tokenize, you will get redirect URL on `GetTokenSuccessEvent`.
+If you use secure mode when doing tokenize, you will get redirect URL on `TokenDetailsResponse`.
 
 To get the redirect URL, use following code.
 
 ```Java
-String redirectUrl = getTokenSuccessEvent.getResponse().getRedirectUrl();
+String redirectUrl = response.getRedirectUrl();
 ```
 
 Then you need a webview with a custom client to capture redirect URL if the authorization was completed.
@@ -123,44 +129,42 @@ webView.setWebViewClient(new VeritransWebViewClient());
 ## Payment(Charge) using Credit/Debit card
 
 Before doing the charging, you must setup the event bus subscriber to your calling class.
- 
-We provide interface to make this easier. You just need to implement `TransactionBusCallback` in your class.
+
+We provide interface to make this easier. You just need to implement `TransactionCallback` in your class.
 
 It contains four implemented methods onSuccess, onFailure and two general callback methods.
 
 ```Java
-@Subscribe
-@Override
-public void onEvent(TransactionSuccessEvent event) {
-    // Success Event
-}
+public interface TransactionCallback {
 
-@Subscribe
-@Override
-public void onEvent(TransactionFailedEvent event) {
-    // Failed Event
-    String errorMessage = event.getMessage();
+    public void onSuccess(TransactionResponse response);
+
+    public void onFailure(TransactionResponse response, String reason);
+
+    public void onError(Throwable error);
 }
 ```
 
-To start the payment, call the following function.
+To start the payment, you need a `checkout_token`.
 
 ```Java
-// Setup the card payment details.
-CardTransfer transfer = new CardTransfer(
-                new CardPaymentDetails(
-                        BANK_NAME,
-                        TOKEN,
-                        IS_RECCURRING), // Set to true only on one click payment
-                new TransactionDetails(AMOUNT, TRANSACTION_ID),
-                itemDetailsList, // Set the item details list
-                biilingAddressList, // Set the billing address list
-                shippingAddressList, // Set the shipping address list
-                // Set customer details here
-                new CustomerDetails(FIRST_NAME, LAST_NAME, EMAIL_ADDRESS, PHONE_NUMBER)
-        );
+MidtransSDK.getInstance().paymentUsingCard(AUTHENTICATION_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
+        @Override
+        public void onSuccess(TransactionResponse response) {
+        // actionSuccess(response);
+        }
 
-veritransSDK.paymentUsingCard(cardTransfer);
+        @Override
+        public void onFailure(TransactionResponse response, String reason) {
+        // actionFailure(response, reason);
+        }
+
+        @Override
+        public void onError(Throwable error) {
+        // actionError(error);
+        }
+    }
+);
 ```
 
 After successful transaction card information will be saved, if user permits. In `TransactionResponse` a *saved_token_id* field contains a new token that can be stored and reused in future transaction.

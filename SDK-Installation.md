@@ -18,9 +18,9 @@ Add one of SDK codeflow installation following into your _build.gradle_
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:coreflow:0.11.2-SANDBOX'
+    compile 'com.midtrans:corekit:1.0.0-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:coreflow:0.11.2'
+    compile 'com.midtrans:corekit:1.0.0'
 }
 ```
 
@@ -30,9 +30,9 @@ Add one of SDK uiflow installation following into your _build.gradle_
 ```groovy
 dependencies {
     // For using the Veritrans Sandbox
-    compile 'id.co.veritrans:uiflow:0.11.2-SANDBOX'
+    compile 'com.midtrans:uikit:1.0.0-SANDBOX'
     // For using the Veritrans Production
-    compile 'id.co.veritrans:uiflow:0.11.2'
+    compile 'com.midtrans:uikit:1.0.0'
 }
 ```
 
@@ -44,8 +44,8 @@ You can add external card scanner using `ScanCardLibrary` implementation by addi
 
 ```groovy
    //..other dependencies
-   compile ('id.co.veritrans:scancard:0.11.2'){
-      exclude module: 'uiflow'
+   compile ('com.midtrans:scancard:1.0.0'){
+      exclude module: 'uikit'
    }
 ```
 

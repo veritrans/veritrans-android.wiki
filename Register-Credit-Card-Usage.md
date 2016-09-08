@@ -1,102 +1,79 @@
 # Overview
 
-Veritrans provides a feature to save credit card information (wrapped as token) that can be used later for seamless payment experience.
+Our SDK has been provide feature to allow merchant save credit card info to enable payment using `two_click` and `one_click` options. to enable this feature make sure your merchant server has save/get card mechanism.
 
-This token can be saved on merchant server to be used later.
+# Save Credit Card
 
-# Implementation
-
-## Event Bus Setup
-
-Before doing the card registration, you must setup the event bus subscriber to your calling class.
-
-We provide interface to make this easier. You just need to implement `CardRegistrationBusCallback` in your class.
-
-It contains four implemented methods onSuccess, onFailure and two general callback methods.
+If you want to save credit card to your merchant server, you have to to set `SAVE_CARD`  option when make credit card transaction. if success the transaction response will provide `save_card_token` and credit card number that has been masked. you can get those data by this way.
 
 ```Java
-@Subscribe
-@Override
-public void onEvent(CardRegistrationSuccessEvent cardRegistrationSuccessEvent) {
-    // Handle card registration success
-}
+    //get save card token
+    String saveCardToken = response.getSavedTokenId();
 
-@Subscribe
-@Override
-public void onEvent(CardRegistrationFailedEvent cardRegistrationFailedEvent) {
-    // Handle card registration failed
+    //get card number
+    String maskedCardNumber = response.getCardNumber();
+}
+```
+
+We provide interface `SaveCardCallback` to  save creditcard to marchant server. You  need to implement SaveCardCallback when invoke a saveCard method.
+It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
+
+```Java
+public interface SaveCardCallback {
+    //transaction response when success
+    public void onSuccess(SaveCardResponse response);
+
+    //response when transaction failed
+    public void onFailure(SaveCardResponse response, String reason);
+
+    //general error
+    public void onError(Throwable error);
+}
+```
+
+## Start the Save Card
+
+To save card you need a `USER_ID` that is unique id for every user to identify user that hav those card. and don't forget to use `saveCard` method from `MidtransSDK` to make save card request.
+
+```Java
+//list of credit card will save
+ArrayList<SaveCardRequest> saveCardRequests = new ArrayList<>();
+saveCardRequests.add(new SaveCardRequest(creditCard.getSavedTokenId(), creditCard.getMaskedCard(), cardType));
+
+midtransSDK.saveCard(USER_ID, saveCardRequests, new SaveCardCallback() {
+    @Override
+    public void onSuccess(SaveCardResponse response) {
     }
+
+    @Override
+    public void onFailure(String reason) {
+
+    }
+
+    @Override
+    public void onError(Throwable error) {
+    }
+});
 ```
 
-## Start Card Registration
-
-Just call `cardRegistration` function on `VeritransSDK` instance using these parameters (All of these are string).
-
-- Card Number 
-- CVV Number
-- Expiry Date Month (MM)
-- Expiry Date Year (YYYY)
+# Get Credit Card
+To save get cards from merchant server  you need a `USER_ID` that you have been used for saved the credit cards and use `getCards` method from `MidtransSDK` to make get credit cards request.
 
 ```Java
-veritransSDK.cardRegistration(CARD_NUMBER, CVV_NUMBEER, EXPIRY_MONTH, EXPIRY_YEAR);
-```
+midtransSDK.getCards(USER_ID, new GetCardCallback() {
+        @Override
+        public void onSuccess(ArrayList<SaveCardRequest> response) {
+        // action when success
+        }
 
-## Capture the response
+        @Override
+        public void onFailure(String reason) {
+        // action when failed
+        }
 
-If the registration was success, you can get the response using the `CardRegistrationSuccessEvent` object.
-
-```Java
-CardRegistrationResponse response = cardRegistrationSuccessEvent.getResponse();
-// Get the token
-String token = response.getToken();
-// Get the masked card
-String maskedCard = response.getMaskedCard();
-```
-
-# Save token on Merchant Server (Optional)
-
-This SDK already has an implementation to save the token you got on previous implementation to merchant server (if you already have it). 
-
-## Event Bus Setup
-
-Before doing the card registration, you must setup the event bus subscriber to your calling class.
-
-We provide interface to make this easier. You just need to implement `SaveCardBusCallback` in your class.
-
-It contains four implemented methods onSuccess, onFailure and two general callback methods.
-
-```Java
-@Subscribe
-@Override
-public void onEvent(SaveCardSuccessEvent saveCardSuccessEvent) {
-    // Handle save card success
-}
-
-@Subscribe
-@Override
-public void onEvent(SaveCardFailedEvent saveCardFailedEvent) {
-    // Handle save card failed
-}
-```
-
-## Creating `SaveCardRequest` Object
-
-You must create a `SaveCardRequest` object before starting the save process.
-
-You can use token and masked card from card registration response.
-
-```Java
-SaveCardRequest request = new SaveCardRequest();
-request.setCode(cardRegistrationSuccessEvent.getResponse().getStatusCode());
-request.setSavedTokenId(cardRegistrationSuccessEvent.getResponse().getSavedTokenId());
-request.setMaskedCard(cardRegistrationSuccessEvent.getResponse().getMaskedCard());
-request.setTransactionId(cardRegistrationSuccessEvent.getResponse().getTransactionId());
-```
-
-## Start Saving to Merchant Server
-
-To start the save process, use this code 
-
-```Java
-veritransSDK.saveCards(request);
+        @Override
+        public void onError(Throwable error) {
+        // action when error
+        }
+    });
 ```

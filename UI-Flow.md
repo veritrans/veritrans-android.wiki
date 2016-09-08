@@ -11,18 +11,39 @@ To perform transaction using this, follow the steps given below:
 5. Call the startPaymentUiFlow().
 
 # Usage
-besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
+
+Besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
+
+## Initialisation
+
+To initialize the UI flow SDK, use these codes.
+
+```Java
+SdkUIFlowBuilder.init(this, CLIENT_KEY, BASE_URL, new TransactionFinishedCallback() {
+	@Override
+   public void onTransactionFinished(TransactionResult result) {
+       // Handle finished transaction here.
+   }
+})
+		.setExternalScanner(new ScanCard()) // initialization for using external scancard
+		.enableLog(true)
+		.setDefaultText("open_sans_regular.ttf")
+		.setSemiBoldText("open_sans_semibold.ttf")
+		.setBoldText("open_sans_bold.ttf")
+		.buildSDK();
+```
 
 ## Theme Customization
 
 To apply Custom fonts, you can use this code.
 
 ```Java
-VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
-veritransSDK.setDefaultText("open_sans_regular.ttf");
-veritransSDK.setSemiBoldText("open_sans_semibold.ttf");
-veritransSDK.setBoldText("open_sans_bold.ttf");
+MidtransSDK midtransSDK = MidtransSDK.getInstance();
+midtransSDK.setDefaultText("open_sans_regular.ttf");
+midtransSDK.setSemiBoldText("open_sans_semibold.ttf");
+midtransSDK.setBoldText("open_sans_bold.ttf");
 ```
+
 Note: open_sans_regular.ttf, open_sans_semibold.ttf, open_sans_bold.ttf is path of the custom font on the assets directory.
 
 Also you can set the color primary in your theme in `styles.xml`.
@@ -46,76 +67,9 @@ Then to ensure this replace library theme, please add these lines into your `And
         tools:replace="android:theme">
 ```
 
-You also can embed your logo into our UI flow.
-
-In your `SdkUIFlowBuilder` please use `setMerchantLogoResourceId` to set your logo's resource identifier (You must have your logo at `res/drawable` directory).
-
-```Java
-            VeritransSDK veritransSDK = new SdkUIFlowBuilder(this, BuildConfig.CLIENT_KEY, BuildConfig.BASE_URL)
-                    .setUIFlow(new UIFlow())// initialization uiflow mode
-                    .setExternalScanner(new ScanCard()) // initialization for using external scancard
-                    .enableLog(true)
-                    .setMerchantLogoResourceId(R.drawable.MERCHANT_LOGO_ID)
-                    .buildSDK();
-```
-
-## Event Bus Setup
-
-In your calling activity, just implement `TransactionFinishedCallback`. `@Subscribe` annotation must be added to implemented methods of `TransactionFinishedCallback`.
-
-To enable event bus subscription your activity will need to subscribe to `VeritransBusProvider`. Just add these line in your class.
-
-```Java
-// Subscribe to VeritransBusProvider
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    VeritransBusProvider.getInstance().register(this);
-}
-
-// Unsubscribe to VeritransBusProvider
-@Override
-protected void onDestroy() {
-    super.onDestroy();
-    VeritransBusProvider.getInstance().unregister(this);
-}
-
-// Implemented methods of TransactionFinishedCallback interface
-@Subscribe
-@Override
-public void onEvent(TransactionFinishedEvent transactionFinishedEvent) {
-    // Get the response
-    TransactionResponse response = transactionFinishedEvent.getResponse();
-}
-```
-
-## Selecting Payment types
-
-To support all payment methods, just call this:
-
-```Java
-// Do it after initialize the SDK
-VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
-veritransSDK.setSelectedPaymentMethods(PaymentMethods.getAllPaymentMethods(APPLICATION_CONTEXT));
-```
-
-Or customize supported payment methods by adding the static variable in `PaymentMethods` class into a list.
-
-```Java
-// Customize the list
-List<PaymentMethodsModel> supportedPaymentMethods = new ArrayList<>();
-supportedPaymentMethods.add(PaymentMethods.getMethodCreditCard(CONTEXT));
-supportedPaymentMethods.add(PaymentMethods.getMethodBankTransfer(CONTEXT);
-supportedPaymentMethods.add(PaymentMethods.getMethodMandiriBill(CONTEXT);
-// Set supported payment methods
-VeritransSDK veritransSDK = VeritransSDK.getVeritransSDK();
-veritransSDK.setSelectedPaymentMethods(supportedPaymentMethods);
-```
-
-**Note** don't call any payment specific method in this flow, Sdk provides an UI to user with all available methods.
 ## Starting UI Flow
 
-There are two modes of UI flow. 
+There are two modes of UI flow.
 
 ### Payment Mode
 
@@ -123,7 +77,7 @@ In this flow you **must** set transaction request information to SDK.
 
 ```Java
 TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TRANSACTION_AMOUNT);
-veritransSDK.setTransactionRequest(transactionRequest);
+midtransSDK.setTransactionRequest(transactionRequest);
 ```
 
 If you support credit card payment, you must select one of three card click types.
@@ -139,19 +93,13 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 
 IS_SECURE - set to true if using 3D secure
 ```
+
 For more information about transaction request please read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#setting-transaction-details).
 
 To use default UI for Charging Transactions, you can call `startPaymentUiFlow` using current context.
 
 ```Java
 // start ui flow using activity context
-mVeritransSDK.startPaymentUiFlow(context);
+mMidtransSDK.startPaymentUiFlow(context);
 ```
 
-### Register Card Mode
-To use default UI of Registering Card, you can call `startRegisterCardUIFlow` using current context.
-
-```Java
-// start ui flow using activity context
-mVeritransSDK.startRegisterCardUIFlow(context);
-```
