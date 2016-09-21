@@ -17,4 +17,5 @@
     - [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
     - [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
+- [Widgets](https://github.com/veritrans/veritrans-android/wiki/Midtrans-Payment-Widget)
 - [FAQ](https://github.com/veritrans/veritrans-android/wiki/Frequently-Asked-Questions)
