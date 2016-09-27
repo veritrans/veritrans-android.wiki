@@ -128,8 +128,6 @@ webView.setWebViewClient(new VeritransWebViewClient());
 
 ## Payment(Charge) using Credit/Debit card
 
-Before doing the charging, you must setup the event bus subscriber to your calling class.
-
 We provide interface to make this easier. You just need to implement `TransactionCallback` in your class.
 
 It contains four implemented methods onSuccess, onFailure and two general callback methods.

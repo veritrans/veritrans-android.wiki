@@ -35,10 +35,9 @@ Each API usage has its own `Callback` interface to capture finished API access. 
 * `TransactionFinishedCallback`
 
 All of this interface will implement 3 method, `onSuccess`, `onFailure` and `onError`.
-For example, `TransactionBusCallback` will have to implement these methods.
+For example, `TransactionFinished` will have to implement these methods.
 
 ```Java
-// Need to attach @Subscribe annotation to enable Event Bus registration
 //transaction success with response body
 @Override
 public void onSuccess(TransactionResponse response) {
@@ -187,11 +186,9 @@ After set the transaction details, you must checkout your transaction and get a 
 
 **Note : This is must do process before do the payment charging because the charging needs the checkout token.**
 
-### Setup Event Bus handler for Checkout Token
+### Setup CheckoutCallback handler for Checkout Token
 
-Setup your event bus on your class. Read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#using-event-bus).
-
-you have to implement `CheckoutCallback` when make a chackout to merchant server. There will be three implemented methods.
+You have to implement `CheckoutCallback` when make a chackout to merchant server. There will be three implemented methods.
 
 ```Java
     public void onSuccess(Token token);
@@ -235,8 +232,6 @@ To get all enabled payment methods (also full transaction details) you can use `
 ```Java
 MidtransSDK.getInstance().getTransactionOptions();
 ```
-
-**Warning** : You must set up event bus in your calling class.
 
 Implement `TransactionOptionsCallback`.
 
