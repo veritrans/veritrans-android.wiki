@@ -1,5 +1,3 @@
-# Overview
-
 This flow assumes that the App Developer implements the User interface necessary for receiving user inputs to and library only provides the payments infrastructure.
 
 To perform transaction using core, follow the steps given below:
@@ -56,17 +54,17 @@ public void onError(Throwable error) {
 }
 ```
 
-## Initialisation
+### Initialisation
 
 To initialize the core SDK, just use these codes.
 
 ```Java
 SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
-	.enableLog(true)
-	.buildSDK();
+    .enableLog(true)
+    .buildSDK();
 ```
 
-## Common request information
+### Common request information
 
 These are common parameters which are required in all types of transaction.
 
@@ -145,7 +143,7 @@ BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
 transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
-##  Setting Transaction Details
+###  Setting Transaction Details
 
 Set required transaction information to sdk instance.
 
@@ -180,7 +178,7 @@ Then set the `transactionRequest` into `VeritransSDK` instance.
 VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
 ```
 
-## Get Checkout Token
+### Get Checkout Token
 
 After set the transaction details, you must checkout your transaction and get a `authentication_token` by using this function to be able to proceed the payment.
 
@@ -221,7 +219,7 @@ MidtransSDK.getInstance().checkout(new CheckoutCallback() {
 });
 ```
 
-## Payment Options
+### Payment Options
 
 There are several payment methods supported by this SDK.
 
@@ -253,7 +251,7 @@ There are some optional features for Credit Card Payment.
 - [Offers or Promotion](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
 - [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
 
-### Bank Transfer 
+### Bank Transfer
 
 To implement bank transfer payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage).
 
@@ -292,4 +290,3 @@ To implement Indosat Dompetku payment read [this wiki](https://github.com/veritr
 ### Indomaret
 
 To implement Indomaret payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage).
-

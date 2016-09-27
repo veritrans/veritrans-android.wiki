@@ -12,7 +12,7 @@ repositories {
     }
 ```
 
-#### CoreFlow SDK Installation
+#### Core Flow SDK Installation
 Add one of SDK codeflow installation following into your _build.gradle_
 
 ```groovy
@@ -38,7 +38,7 @@ dependencies {
 
 #### Adding external card scanner (Using Card.io library)
 
-We provide a plugin to integrate card.io for allowing customers to read the credit card/debit card information using the mobile phone camera.
+We provide a plugin to integrate [card.io](https://card.io) for allowing customers to read the credit card/debit card information using the mobile phone camera.
 
 You can add external card scanner using `ScanCardLibrary` implementation by adding this code block into your `build.gradle`.
 
@@ -53,7 +53,7 @@ You can add external card scanner using `ScanCardLibrary` implementation by addi
 
 Add the Merchant server URL (`MERCHANT_BASE_URL`) and the Veritrans client key (`CLIENT_KEY`) in the MAP configuration into your _build.gradle_ file.
 
-Note: 
+Note:
 
 - **MERCHANT_BASE_URL** (`PRODUCTION` AND/OR `SANBDOX`) is merchant API endpoint that implemented basic requirement of [merchant server reference](https://github.com/veritrans/mobile-merchant-server).
 - We have different `CLIENT_KEY` values for `SANDBOX` and `PRODUCTION` so it's better if you have two flavors in `build.gradle` script and define them here.
