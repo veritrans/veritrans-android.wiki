@@ -3,7 +3,7 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 ### Transaction Flow
 
-![Transaction Flow Figure](http://docs.veritrans.co.id/images/vtdirect-mobile-flow.png "Transaction Flow Figure")
+![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
 There are four parties involved in the payment process for making a payment:
 
