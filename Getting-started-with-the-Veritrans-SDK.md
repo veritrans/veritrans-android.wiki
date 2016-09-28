@@ -2,12 +2,11 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 ### Transaction Flow
 
-> There are four parties involved in the payment process for making a payment:
+> There are three parties involved in the payment process for making a payment:
 
-> 1. Merchant
-> 2. Customers
+> 1. Merchant Server Backen (Implemented by the app author)
+> 2. Customers (Who are making the payment on their mobile devices)
 > 3. Veritrans(Payment Processor)
-> 4. Banks
 
 > Steps in a mobile transaction
 
@@ -28,7 +27,8 @@ on `PAY` to complete the payment.
 
 > 7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
 
-![Transaction Flow Figure](http://docs.veritrans.co.id/images/vtdirect-mobile-flow.png "Transaction Flow Figure")
+![Transaction Flow Figure](![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
+
 
 
 ### Payment types Supported
