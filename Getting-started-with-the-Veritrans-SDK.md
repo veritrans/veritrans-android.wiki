@@ -2,25 +2,35 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 ### Transaction Flow
 
-![Transaction Flow Figure](http://docs.veritrans.co.id/images/vtdirect-mobile-flow.png "Transaction Flow Figure")
+> There are three parties involved in the payment process for making a payment:
 
-There are four parties involved in the payment process for making a payment:
+> 1. Merchant Server Backen (Implemented by the app author)
+> 2. Customers (Who are making the payment on their mobile devices)
+> 3. Veritrans(Payment Processor)
 
-1. Merchant
-2. Customers
-3. Veritrans(Payment Processor)
-4. Banks
+> Steps in a mobile transaction
+
+> 1. **Click Pay**: Customers enter credit card details on your mobile application, and press the butt
+on `PAY` to complete the payment.
+
+> 2. **Sending data**: When customers press the button `PAY`, our mobile SDK will incorporate sensitive credit card information with a key client. The combined data is sent to the Veritrans server that is exchanged into *onetime-token* ( "token").
+
+> 3. **Getting Token**: Veritrans Token will return the application to customers android phone. Token will be valid for **3 minutes** at a regular credit card transactions and **10 minutes** if the feature is 3D Secure is used. Token cannot be used again if the expired time was passed.
 
 
-``` Java
-1. **Click Pay**: Customers enter credit card details on your mobile application, and press the button `PAY` to complete the payment.
-2. **Sending data**: When customers press the button `PAY`, our mobile SDK will incorporate sensitive credit card information with a key client. The combined data is sent to the Veritrans server that is exchanged into *onetime-token* ( "token").
-3. **Getting Token**: Veritrans Token will return the application to customers android phone. Token will be valid for **3 minutes** at a regular credit card transactions and **10 minutes** if the feature is 3D Secure is used. Token cannot be used again if the expired time was passed.
-4. **Sending Token**: Then Token is sent to merchant server. Please note, merchant will only receive a token in as the exchange for credit card details. **Merchant should not store or process information from credit cards**. This ensures that the merchant is PCI-DSS compliant.
-5. **Request Charge**: Merchant server requests a charge transaction to Veritrans using Token plus some other information (example: customer details, product details, address).
-6. **Transaction Response Handling**: Veritrans returns the response status of the transaction, such as: Capture, Settlement
-7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
-```
+> 4. **Sending Token**: Then Token is sent to merchant server. Please note, merchant will only receive a token in as the exchange for credit card details. **Merchant should not store or process information from credit cards**. This ensures that the merchant is PCI-DSS compliant.
+
+> 5. **Request Charge**: Merchant server requests a charge transaction to Veritrans using Token plus some other information (example: customer details, product details, address).
+
+
+> 6. **Transaction Response Handling**: Veritrans returns the response status of the transaction, such as: Capture, Settlement
+
+> 7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
+
+![Transaction Flow Figure](![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
+
+
+
 ### Payment types Supported
 1. Credit/Debit Cards - Support for making payments via credit cards and or debit cards using our `two-clicks` feature. We support `Visa`, `Mastercard`, `American Express` and `JCB`
 2. [Mandiri ClickPay](http://www.bankmandiri.co.id/article/faq-ib.aspx)
@@ -42,7 +52,7 @@ There are four parties involved in the payment process for making a payment:
 
 ### Supported Modes
 
-1. *UI flow* (Recommended) : We provide the drop in User interface for making transactions on all the payment types supported by Veritrans. Watch the [video](link) for the default UI flow example.
+1. *UI flow* (Recommended) : We provide the drop in User interface for making transactions on all the payment types supported by Veritrans. Watch the [video](https://www.youtube.com/watch?v=EefsTMXCscg) for the default UI flow example.
 2. *Core flow* : We provide an API only implementation for all payment types, This allows users to `Bring your own UI` to the mobile App.
 
 ### Prerequisites
