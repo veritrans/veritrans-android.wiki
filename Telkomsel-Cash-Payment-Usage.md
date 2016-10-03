@@ -1,5 +1,3 @@
-# Overview
-
 Telkomsel Cash is payment method by using direct debit to Telkomsel phone credits.
 
 # Implementation
@@ -47,4 +45,3 @@ TELKOMSEL_TOKEN, new TransactionCallback() {
 ## Capture Transaction Response
 
 You can get the transaction response on `TransactionResponse` object
-

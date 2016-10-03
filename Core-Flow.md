@@ -18,7 +18,7 @@ The main difference between the core and UI flow is that
   * In Core Flow - Call paymentUsingXXX().
   * In UI Flow - Call startPaymentUiFlow() to see all specified payment methods.
 
-### Usage
+####  Usage
 <aside class="notice"> In this version you don't need to use event bus,we've replaced it with basic java callbacks, to make the SDK usage easier and the footprint smaller.
 </aside>
 

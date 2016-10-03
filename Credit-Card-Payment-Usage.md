@@ -1,11 +1,11 @@
-# Credit Card Payment
+### Credit Card Payment
 
 Credit card payment has several steps to do the charging.
 
 1. _Tokenize_ - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
 2. _Charging_ - Use the token in step 1 to do the payment.
 
-## Card Type details
+#### Card Type details
 
 There are **3 types** of flow for **credit card payments**.
 
@@ -36,7 +36,7 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 IS_SECURE - set to true if using 3D secure
 ```
 
-## Tokenize Credit Card Details
+#### Tokenize Credit Card Details
 We provide interface to make tokenize.. You  need to implement `CardTokenCallback` when make a tokenize to get card token.
 It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
 
@@ -83,7 +83,7 @@ MidtransSDK.getInstance().getCardToken(cardTokenRequest, new CardTokenCallback()
 });
 ```
 
-### Handle 3D Secure Authorization
+##### Handle 3D Secure Authorization
 
 If you use secure mode when doing tokenize, you will get redirect URL on `TokenDetailsResponse`.
 
@@ -126,7 +126,7 @@ class VeritransWebViewClient extends WebViewClient {
 webView.setWebViewClient(new VeritransWebViewClient());
 ```
 
-## Payment(Charge) using Credit/Debit card
+#### Payment(Charge) using Credit/Debit card
 
 We provide interface to make this easier. You just need to implement `TransactionCallback` in your class.
 

@@ -1,8 +1,6 @@
-# Overview
-
 Our SDK has been provide feature to allow merchant save credit card info to enable payment using `two_click` and `one_click` options. to enable this feature make sure your merchant server has save/get card mechanism.
 
-# Save Credit Card
+### Save Credit Card
 
 If you want to save credit card to your merchant server, you have to to set `SAVE_CARD`  option when make credit card transaction. if success the transaction response will provide `save_card_token` and credit card number that has been masked. you can get those data by this way.
 
@@ -31,7 +29,7 @@ public interface SaveCardCallback {
 }
 ```
 
-## Start the Save Card
+#### Start the Save Card
 
 To save card you need a `USER_ID` that is unique id for every user to identify user that hav those card. and don't forget to use `saveCard` method from `MidtransSDK` to make save card request.
 
@@ -56,7 +54,7 @@ midtransSDK.saveCard(USER_ID, saveCardRequests, new SaveCardCallback() {
 });
 ```
 
-# Get Credit Card
+### Get Credit Card
 To save get cards from merchant server  you need a `USER_ID` that you have been used for saved the credit cards and use `getCards` method from `MidtransSDK` to make get credit cards request.
 
 ```Java

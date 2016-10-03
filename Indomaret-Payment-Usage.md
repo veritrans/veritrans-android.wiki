@@ -1,5 +1,3 @@
-# Overview
-
 Indomaret payment will create payment code that will be paid on Indomaret Convenience Store.
 
 # Implementation

@@ -1,5 +1,3 @@
-# Overview
-
 Mandiri Bill payment is like Bank Transfer transaction. It will create a virtual account for the payment.
 
 # Implementation

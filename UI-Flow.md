@@ -1,5 +1,3 @@
-# Overview
-
 In this flow SDK provides an UI to take required information from user to execute transaction.
 
 To perform transaction using this, follow the steps given below:
@@ -10,11 +8,11 @@ To perform transaction using this, follow the steps given below:
 4. Specify which transaction method that is supported by merchant.
 5. Call the startPaymentUiFlow().
 
-# Usage
+#### Usage
 
 Besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
 
-## Initialization
+##### Initialization
 
 To initialize the UI flow SDK, you need to pass the following
 

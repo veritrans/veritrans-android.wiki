@@ -1,5 +1,3 @@
-# Overview
-
 Kioson payment will create payment code that will be paid on Kioson Convenience Store.
 
 # Implementation

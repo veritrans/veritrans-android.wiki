@@ -1,8 +1,6 @@
-# Overview
-
 CIMB Clicks is payment using direct debit on CIMB. It uses Webview to handle the payment.
 
-# Implementation
+### Implementation
 We provide interface for transaction callback. You just need to implement TransactionCallback when make a transaction to get transaction response.
 It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
 ```Java
@@ -18,7 +16,7 @@ public interface TransactionCallback {
 }
 ```
 
-## Start the Payment
+#### Start the Payment
 
 To start the payment use `snapPaymentUsingCIMBClick` on `MidtransSDK` instance.
 
@@ -42,7 +40,7 @@ MidtransSDK.getInstance().snapPaymentUsingCIMBClick(AUTHENTICATION_TOKEN, new Tr
 );
 ```
 
-## Capture Redirect URL and Handle the Webview
+#### Capture Redirect URL and Handle the Webview
 
 Redirect URL is got from `TransactionResponse`.
 

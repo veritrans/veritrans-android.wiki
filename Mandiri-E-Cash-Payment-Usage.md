@@ -1,6 +1,4 @@
-# Overview 
-
-This payment method needs webview to handle payment from Mandiri E-Cash. 
+This payment method needs webview to handle payment from Mandiri E-Cash.
 
 # Implementation
 We provide interface for transaction callback. You just need to implement TransactionCallback when make a transaction to get transaction response.
