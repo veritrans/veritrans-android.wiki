@@ -1,10 +1,9 @@
 This flow assumes that the App Developer implements the User interface necessary for receiving user inputs to and library only provides the payments infrastructure.
 
-
 To perform transaction using core, follow the steps given below:
 
 1. Set transaction request information to SDK.
-2. Setup event bus handler to catch the transaction results.
+2. Setup `TransactionCallback` to catch the transaction results.
 3. Call the implemented method of the desired payment mode.
 
 ### Differences between core flow and the UI flow.
@@ -12,98 +11,77 @@ To perform transaction using core, follow the steps given below:
 The main difference between the core and UI flow is that
 
 * Get payment response -
-  * In Core Flow - Use TransactionBusCallback(EventBus).
-  * In UI Flow - Use TransactionFinishedCallback (EventBus)
+  * In Core Flow - Use TransactionCallback
+  * In UI Flow - Use TransactionFinishedCallback
 
 * Payment Selection Method -
   * In Core Flow - Call paymentUsingXXX().
   * In UI Flow - Call startPaymentUiFlow() to see all specified payment methods.
 
-### Usage 
+### Usage
+<aside class="notice"> In this version you don't need to use event bus,we've replaced it with basic java callbacks, to make the SDK usage easier and the footprint smaller.
+</aside>
 
-#### Setup Event Bus
+Each API usage has its own `Callback` interface to capture finished API access. Please implement one of this callback interface that accessing the SDK.
 
-##### Using Event Bus
 
-This SDK using Event Bus implementation which don't require activity as a parameter. Instead, you need to register your subscribed class using `Event Bus`.
+* `CheckoutCallback`
+* `TransactionOptionsCallback`
+* `CardTokenCallback`
+* `TransactionCallback`
+* `SaveCardCallback`
+* `GetCardCallback`
+* `CardRegistrationCallback`
+* `TransactionFinishedCallback`
 
-For default implementation of the `core flow` please add this code blocks into `onCreate` and `onDestroy` method on your Activity/Fragment that needs to implement this SDK. This to ensure only one event bus registered for each shown activity.
+All of the above interfaces provide 3 methods, `onSuccess`, `onFailure` and `onError`.
+
+For example, `TransactionFinished` will have to implement these methods.
 
 ```Java
+//transaction success with response body
 @Override
-public void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    if(!VeritransBusProvider.getInstance().isRegistered(this)) {
-        VeritransBusProvider.getInstance().register(this);
-    }
+public void onSuccess(TransactionResponse response) {
+// actionSuccess(response);
+}
+//transaction failed with response body and the reason
+@Override
+public void onFailure(TransactionResponse response, String reason) {
+// actionFailure(response, reason);
 }
 
+//general error(on network unavailable, on transaction failed, on callback unimplemented etc)
 @Override
-public void onDestroy() {
-    super.onDestroy();
-    if(VeritransBusProvider.getInstance().isRegistered(this)) {
-        VeritransBusProvider.getInstance().unregister(this);
-    }
+public void onError(Throwable error) {
+// actionError(error);
 }
 ```
 
-Each API usage has its own `onEvent` interface to capture finished API access. Please implement one of this Event interface on Activity or Fragment that accessing the SDK.
+### Initialisation
 
-* `TokenBusCallback`
-* `GetCardBusCallback`
-* `SaveCardBusCallback`
-* `DeleteCardBusCallback`
-* `GetOfferBusCallback`
-* `TransactionBusCallback`
-* `CardRegistrationBusCallback`
-* `GetAuthenticationBusCallback`
-
-This interface will implement 2 general error handler, success event and failed event.
-
-For example, `TransactionBusCallback` will have to implement these methods.
+To initialize the core SDK, just use these codes.
 
 ```Java
-// Need to attach @Subscribe annotation to enable Event Bus registration
-@Subscribe
-@Override
-public void onEvent(NetworkUnavailableEvent event) {
-    //Network unavailable event implementation
-}
-
-@Subscribe
-@Override
-public void onEvent(GeneralErrorEvent event) {
-    //Generic error event implementation
-}
-
-@Subscribe
-@Override
-public void onEvent(TransactionSuccessEvent event) {
-   //Success event implementation
-}
-
-@Subscribe
-@Override
-public void onEvent(TransactionFailedEvent event) {
-    //Failed event implementation
-}
+SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
+    .enableLog(true)
+    .buildSDK();
 ```
-
-**Note**: Need to add `@Subscribe` annotation on implemented methods above.
 
 #### Common request information
 
 These are common parameters which are required in all types of transaction.
 
-##### Set customer details 
+#### Set customer details
+>>>>>>> 73e6587f702139f9691e7a70cacb7b9562f480a7
 
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
 ```Java
 CustomerDetails customer = new CustomerDetails(String firstName, String lastName, String email, String phone);
-// Set customer details on 
+// Set customer details on
 transactionRequest.setCustomerDetails(customer);
 ```
+
 
 ##### Set Item details
 
@@ -121,6 +99,7 @@ itemDetailsList.add(itemdetails2);
 // Set item details into the transaction request.
 transactionRequest.setItemDetails(itemDetailsList);
 ```
+
 
 ##### Set Billing Address
 
@@ -158,7 +137,7 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-##### Set Bill Info 
+##### Set Bill Info
 
 **BillInfoModel** class holds information about billing information that will be shown at billing details.
 
@@ -205,3 +184,66 @@ Then set the `transactionRequest` into `VeritransSDK` instance.
 VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
 ```
 
+### Get Checkout Token
+
+After set the transaction details, you must checkout your transaction and get a `authentication_token` by using this function to be able to proceed the payment.
+
+**Note : This is must do process before do the payment charging because the charging needs the checkout token.**
+
+### Setup CheckoutCallback handler for Checkout Token
+
+You have to implement `CheckoutCallback` when make a chackout to merchant server. There will be three implemented methods.
+
+```Java
+    public void onSuccess(Token token);
+
+    public void onFailure(Token token, String reason);
+
+    public void onError(Throwable error);
+```
+
+### Proceed to Checkout a Transaction
+
+Do the checkout using this code.
+
+
+```Java
+MidtransSDK.getInstance().checkout(new CheckoutCallback() {
+    @Override
+    public void onSuccess(Token token) {
+    //acton when Successed
+    }
+
+    @Override
+    public void onFailure(Token token, String reason) {
+    //action whe  failed
+    }
+
+    @Override
+    public void onError(Throwable error) {
+    //action when error
+    }
+});
+```
+
+### Payment Options
+
+There are several payment methods supported by this SDK.
+
+### Get Enabled Transaction Options
+
+To get all enabled payment methods (also full transaction details) you can use `getTransactionOptions` function from `MidtransSDK` instance with a `authentication_token`.
+
+```Java
+MidtransSDK.getInstance().getTransactionOptions();
+```
+
+Implement `TransactionOptionsCallback`.
+
+```Java
+    public void onSuccess(Transaction transaction);
+
+    public void onFailure(Transaction transaction, String reason);
+
+    public void onError(Throwable error);
+```

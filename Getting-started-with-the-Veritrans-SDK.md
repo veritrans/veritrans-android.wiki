@@ -36,6 +36,7 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 
 ### Payment types Supported
+
 1. Credit/Debit Cards - Support for making payments via credit cards and or debit cards using our `two-clicks` feature. We support `Visa`, `Mastercard`, `American Express` and `JCB`
 2. [Mandiri ClickPay](http://www.bankmandiri.co.id/article/faq-ib.aspx)
 3. [CIMB Clicks](https://www.cimbclicks.co.id/)
@@ -56,10 +57,10 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 ### Supported Modes
 
-1. *UI flow* (Recommended) : We provide the drop in User interface for making transactions on all the payment types supported by Veritrans. Watch the [video](link) for the default UI flow example.
+1. *UI flow* (Recommended) : We provide the drop in User interface for making transactions on all the payment types supported by Veritrans. Watch the [video](https://www.youtube.com/watch?v=EefsTMXCscg) for the default UI flow example.
 2. *Core flow* : We provide an API only implementation for all payment types, This allows users to `Bring your own UI` to the mobile App.
 
-### Prerequsites
+### Prerequisites
 
 1. Please familiarize yourself with our [documentation](http://docs.veritrans.co.id/en/welcome/index.html)
 2. Create a merchant account in [MAP](https://my.veritrans.co.id)
