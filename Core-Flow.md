@@ -57,9 +57,13 @@ public void onError(Throwable error) {
 }
 ```
 
-### Initialisation
+### Initialization
 
-To initialize the core SDK, just use these codes.
+To initialize the core SDK, you need to pass the following
+
+1. Context
+2. CLIENT_KEY: For making tokenization requests to Veritrans  (Found in the MAP)
+3. BASE_URL: Base URL of the Merchant server.
 
 ```Java
 SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
@@ -71,8 +75,8 @@ SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
 
 These are common parameters which are required in all types of transaction.
 
-#### Set customer details
->>>>>>> 73e6587f702139f9691e7a70cacb7b9562f480a7
+##### Set customer details
+
 
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
