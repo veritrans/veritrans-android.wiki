@@ -4,9 +4,9 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 There are three parties involved in the payment process for making a payment:
 
-1. Merchant Server Backen (Implemented by the app author)
+1. Merchant Server Backend (Implemented by the app author)
 2. Customers (Who are making the payment on their mobile devices)
-3. Veritrans(Payment Processor)
+3. Veritrans (Payment Gateway)
 
 ![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
@@ -18,10 +18,10 @@ There are three parties involved in the payment process for making a payment:
 4. **Redirect Token** : Merchant Server redirect `authentication_token` from Snap server to Mobile app
 5. **Get Payment option**  : Mobile App get available payment options by sending`authentication_token`  to Snap server 
 6. **Provide Transaction Options** : Snap Server provide response transaction options to mobile apps.
-7. **Pay** : user pay the transaction 
+7. **Pay** : User clicks pay 
 8. **Charge transaction** : Mobile Apps charge the payment by sending transaction request and `authentication_token` to Snap token
 9. **Provide Charge Response** : Snap Server send the charge response to mobile app.
-10. **Notify Transaction** : Snap Server notify the tansaction status to merchant Snap server.
+10. **Notify Transaction** : Snap Server notify the transaction status to merchant Snap server.
 
 
 ### Payment types Supported
@@ -53,20 +53,20 @@ There are three parties involved in the payment process for making a payment:
 1. Please familiarize yourself with our [documentation](http://docs.veritrans.co.id/en/welcome/index.html)
 2. Create a merchant account in [MAP](https://my.veritrans.co.id)
 3. Setup your merchant accounts settings, in particular Notification URL.
-4. Checkout the [Veritrans SDK Demo App](https://github.com/veritrans/veritrans-android-example) and walk through the implementation.
-5. Checkout the [Veritrans Merchant server Reference Implementation](https://github.com/veritrans/mobile-merchant-server), and walk through the API's that you may need to implement on your backend server.
+4. Checkout the [Veritrans SDK Demo App](https://github.com/veritrans/veritrans-android) (can be downloaded from README) and walk through the implementation.
+5. Checkout the [server implementation reference](http://snap-docs.herokuapp.com/#library-and-plugin), and walk through the API's that you may need to implement on your backend server.
 
 ### Security Aspects
 
-* There are 2 seperate keys *CLIENT_KEY* and *SERVER_KEY* (available on [MAP](https://my.veritrans.co.id))
+* There are 2 separate keys *CLIENT_KEY* and *SERVER_KEY* (available on [MAP](https://my.veritrans.co.id))
   * CLIENT_KEY is used for tokenizing the credit card. It can only be used from the Client(mobile device)
   * SERVER_KEY is used for acquiring the token from the Veritrans server. It is *not* to be used from the device, all API requests that use the SERVER_KEY need to be made from the Merchant Server.
 * We use strong encryption for making connections to Merchant server, please make sure it has valid https Certificate.
-* Please be careful logging payment related information to the logs(especialy when using Core flow).
+* Please be careful logging payment related information to the logs(especially when using Core flow).
 
 
-Following are  configurable parameters of sdk that can be used while performing transaction -
+Following are  configurable parameters of SDK that can be used while performing transaction -
 
-1. Merchant server Endpoint- url of server to which transaction data will be sent. This will also be referred to as a merchant server
+1. Merchant server Endpoint- url of server to which transaction data will be sent. This will also be referred to as a merchant server.
 2. Transaction details - contains payment information like amount, order Id, payment method etc.
 3. Veritrans Client Key - token that specified by merchant server to enable the transaction using `credit card`. Available on the [MAP](https://my.veritrans.co.id)
