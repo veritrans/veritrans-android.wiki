@@ -8,6 +8,8 @@ There are three parties involved in the payment process for making a payment:
 2. Customers (Who are making the payment on their mobile devices)
 3. Veritrans(Payment Processor)
 
+![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
+
 #### Steps in a mobile transaction
 
 1. **Checkout**: Mobile app send Customers details and Payment Request (purchased product details) to merchant Snap server.
@@ -20,9 +22,6 @@ There are three parties involved in the payment process for making a payment:
 8. **Charge transaction** : Mobile Apps charge the payment by sending transaction request and `authentication_token` to Snap token
 9. **Provide Charge Response** : Snap Server send the charge response to mobile app.
 10. **Notify Transaction** : Snap Server notify the tansaction status to merchant Snap server.
-
-![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
-
 
 
 ### Payment types Supported
