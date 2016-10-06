@@ -6,7 +6,7 @@ To perform transaction using core, follow the steps given below:
 2. Setup `TransactionCallback` to catch the transaction results.
 3. Call the implemented method of the desired payment mode.
 
-## Differences between core flow and the UI flow.
+### Differences between core flow and the UI flow.
 
 The main difference between the core and UI flow is that
 
@@ -22,6 +22,8 @@ The main difference between the core and UI flow is that
 this new SDK you don't need to use event bus, like on the previous VeritransSDK. in this version we replace whole the event bus stuff with java callback, to make the SDK usage easier.
 
 Each API usage has its own `Callback` interface to capture finished API access. Please implement one of this callback interface that accessing the SDK.
+
+## Setup Callback
 
 * `CheckoutCallback`
 * `TransactionOptionsCallback`
@@ -54,7 +56,7 @@ public void onError(Throwable error) {
 }
 ```
 
-### Initialisation
+## Initialisation
 
 To initialize the core SDK, just use these codes.
 
@@ -64,11 +66,12 @@ SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
     .buildSDK();
 ```
 
+
 ### Common request information
 
 These are common parameters which are required in all types of transaction.
 
-### Set customer details
+#### Set customer details 
 
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
@@ -78,7 +81,7 @@ CustomerDetails customer = new CustomerDetails(String firstName, String lastName
 transactionRequest.setCustomerDetails(customer);
 ```
 
-### Set Item details
+#### Set Item details
 
 **ItemDetails** class holds information about item purchased by user. TransactionRequest takes an array list of item details. To set this in TransactionRequest use following code -
 
@@ -95,7 +98,7 @@ itemDetailsList.add(itemdetails2);
 transactionRequest.setItemDetails(itemDetailsList);
 ```
 
-### Set Billing Address
+#### Set Billing Address
 
 **BillingAddress** class holds information about billing. TransactionRequest takes an array list of billing details. To set this in TransactionRequest use following code -
 
@@ -113,7 +116,7 @@ billingAddressList.add(billingAddress2);
 transactionRequest.setBillingAddressArrayList(billingAddressList);
 ```
 
-### Set Shipping Address
+#### Set Shipping Address
 
 **ShippingAddress** class holds information about shipping address. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
 
@@ -131,7 +134,7 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-### Set Bill Info
+#### Set Bill Info 
 
 **BillInfoModel** class holds information about billing information that will be shown at billing details.
 
@@ -143,7 +146,7 @@ BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
 transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
-###  Setting Transaction Details
+####  Setting Transaction Details
 
 Set required transaction information to sdk instance.
 
