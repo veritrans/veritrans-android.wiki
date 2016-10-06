@@ -24,9 +24,10 @@ on `PAY` to complete the payment.
 
 
 > 6. **Transaction Response Handling**: Veritrans returns the response status of the transaction, such as: Capture, Settlement
-![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
 > 7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
+
+![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
 
 
