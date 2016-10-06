@@ -2,30 +2,24 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 ### Transaction Flow
 
-> There are three parties involved in the payment process for making a payment:
+There are three parties involved in the payment process for making a payment:
 
-> 1. Merchant Server Backen (Implemented by the app author)
-> 2. Customers (Who are making the payment on their mobile devices)
-> 3. Veritrans(Payment Processor)
+1. Merchant Server Backen (Implemented by the app author)
+2. Customers (Who are making the payment on their mobile devices)
+3. Veritrans(Payment Processor)
 
-> Steps in a mobile transaction
+#### Steps in a mobile transaction
 
-> 1. **Click Pay**: Customers enter credit card details on your mobile application, and press the butt
-on `PAY` to complete the payment.
-
-> 2. **Sending data**: When customers press the button `PAY`, our mobile SDK will incorporate sensitive credit card information with a key client. The combined data is sent to the Veritrans server that is exchanged into *onetime-token* ( "token").
-
-> 3. **Getting Token**: Veritrans Token will return the application to customers android phone. Token will be valid for **3 minutes** at a regular credit card transactions and **10 minutes** if the feature is 3D Secure is used. Token cannot be used again if the expired time was passed.
-
-
-> 4. **Sending Token**: Then Token is sent to merchant server. Please note, merchant will only receive a token in as the exchange for credit card details. **Merchant should not store or process information from credit cards**. This ensures that the merchant is PCI-DSS compliant.
-
-> 5. **Request Charge**: Merchant server requests a charge transaction to Veritrans using Token plus some other information (example: customer details, product details, address).
-
-
-> 6. **Transaction Response Handling**: Veritrans returns the response status of the transaction, such as: Capture, Settlement
-
-> 7. **Transaction information**: Merchant tells the transaction results to customers, ie.The purchase is confirmed.
+1. **Checkout**: Mobile app send Customers details and Payment Request (purchased product details) to merchant Snap server.
+2. **Redirect Checkout** : Merchant Server redirect the checkout data to merchant Snap Server.
+3. **Provide Token** : Snap server provide response an `authentication_token` to merchant server.
+4. **Redirect Token** : Merchant Server redirect `authentication_token` from Snap server to Mobile app
+5. **Get Payment option**  : Mobile App get available payment options by sending`authentication_token`  to Snap server 
+6. **Provide Transaction Options** : Snap Server provide response transaction options to mobile apps.
+7. **Pay** : user pay the transaction 
+8. **Charge transaction** : Mobile Apps charge the payment by sending transaction request and `authentication_token` to Snap token
+9. **Provide Charge Response** : Snap Server send the charge response to mobile app.
+10. **Notify Transaction** : Snap Server notify the tansaction status to merchant Snap server.
 
 ![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
