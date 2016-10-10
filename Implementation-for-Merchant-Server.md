@@ -11,54 +11,81 @@ Accept: application/json
 
 #### Mandatory
 
-Create Token(Checkout) : This API proxies the request to [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). This process generates the token necessary for the secure communication between Mobile SDK and Veritrans
+Create Token(Checkout) : This API proxies the request to [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). This process generates the token necessary for the secure communication between Mobile SDK and Veritrans.
+
+**Endpoint: `POST` on `/charge`**
+
+- Add header in the request.
+
+```
+Authorization: Basic Base64(SERVER_KEY + :)
+```
+
+- Request will be sent to checkout / create transaction endpoint at [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). 
+
+```
+Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/pay
+Production Endpoint: https://app.midtrans.com/snap/v1/pay
+```
+
 
 
 #### Optional
-We also additionaly call a few Web services if 1-Click or 2-Clicks is enabled (UI Flow Only):
 
-* To Store Credit Card Tokens: We explicitly invoke `POST` on `/card/<userid>/tokens` to allow the backend store generated credit card token after a successful Credit card charge
-* To Retrive Credit card Tokens : We explicitly invoke `GET` `GET /users/{user_id}/tokens` to retrive 
+We also additionaly call a few endpoints if 1-Click or 2-Clicks is enabled (UI Flow Only):
+
+* To Store Credit Card Tokens: We explicitly invoke `POST` on `/users/<userid>/tokens` to allow the backend store generated credit card token after a successful Credit card charge.
+* To Retrieve Credit card Tokens : We explicitly invoke `GET` `GET /users/<user_id>/tokens` to retrieve saved card list.
 
 The *UserId* refers to a unique id generated for the user on the mobile device.
 
 ##### Store Credit Card Token
 
-`POST` on `/card/<userid>/tokens` 
+**`POST` on `/users/<userid>/tokens`**
 
- Request Body.
+*Request Body*
+ 
 ```JSON
-{
-    "status_code": "200",
-    "masked_card": "481111-1114",
-    "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
-}
+[
+	{
+	    "status_code": "200",
+	    "masked_card": "481111-1114",
+	    "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
+	},
+	{
+		"status_code": "200",
+	    "masked_card": "481111-1114",
+	    "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
+	}
+]
 ```
-Response 
-```JSON
-{
-    "status_code": 201,
-    "status_message": "Card is saved"
-}
+
+*Response Body*
+
+```
+Card is saved
 ```
 
 ##### List Credit Cards
 
-`GET` on `/card/<userid>/tokens` 
+**`GET` on `/users/<userid>/tokens`**
 
-Request Body
+*Request Body*
+
 None
 
- Response Body.
+*Response Body*
+ 
 ```JSON
-{
-    "status_code": 200,
-    "status_message": "success",
-    "data": [
-        {
-            "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
-            "masked_card": "481111-1114"
-        }
-    ]
-}
+[
+	{
+		"saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
+		"masked_card": "481111-1114"
+	},
+	{
+		"saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
+		"masked_card": "481111-1114"
+	}
+]
+    
 ```
