@@ -60,6 +60,7 @@ The *UserId* refers to a unique id generated for the user on the mobile device.
 ]
 ```
 
+*Response Code* : 200
 *Response Body*
 
 ```
