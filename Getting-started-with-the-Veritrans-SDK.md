@@ -33,6 +33,7 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 
 
 > **Payment Confirmation**
+
 > 9. Mobile SDK receives the response from the Veritrans Backend and triggers the handler on Mobile App with success/failure/pending status
 > 10. Veritrans Backend sends a notification to the Merchant backend confirming the completion of transaction.
 
