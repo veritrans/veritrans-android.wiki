@@ -28,8 +28,6 @@ Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/pay
 Production Endpoint: https://app.midtrans.com/snap/v1/pay
 ```
 
-
-
 #### Optional
 
 We also additionaly call a few endpoints if 1-Click or 2-Clicks is enabled (UI Flow Only):
@@ -37,7 +35,7 @@ We also additionaly call a few endpoints if 1-Click or 2-Clicks is enabled (UI F
 * To Store Credit Card Tokens: We explicitly invoke `POST` on `/users/<userid>/tokens` to allow the backend store generated credit card token after a successful Credit card charge.
 * To Retrieve Credit card Tokens : We explicitly invoke `GET` `GET /users/<user_id>/tokens` to retrieve saved card list.
 
-The *UserId* refers to a unique id generated for the user on the mobile device.
+The *UserId* refers to a generated [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) to associate card collection to each unique user.
 
 ##### Store Credit Card Token
 
