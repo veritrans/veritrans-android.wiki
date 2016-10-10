@@ -1,5 +1,3 @@
-# Overview
-
 Indosat Dompetku is payment method by using direct debit to Indosat phone credits.
 
 # Implementation

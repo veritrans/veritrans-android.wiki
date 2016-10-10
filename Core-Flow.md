@@ -18,12 +18,12 @@ The main difference between the core and UI flow is that
   * In Core Flow - Call paymentUsingXXX().
   * In UI Flow - Call startPaymentUiFlow() to see all specified payment methods.
 
-# Usage
-this new SDK you don't need to use event bus, like on the previous VeritransSDK. in this version we replace whole the event bus stuff with java callback, to make the SDK usage easier.
+####  Usage
+<aside class="notice"> In this version you don't need to use event bus,we've replaced it with basic java callbacks, to make the SDK usage easier and the footprint smaller.
+</aside>
 
 Each API usage has its own `Callback` interface to capture finished API access. Please implement one of this callback interface that accessing the SDK.
 
-## Setup Callback
 
 * `CheckoutCallback`
 * `TransactionOptionsCallback`
@@ -34,7 +34,8 @@ Each API usage has its own `Callback` interface to capture finished API access. 
 * `CardRegistrationCallback`
 * `TransactionFinishedCallback`
 
-All of this interface will implement 3 method, `onSuccess`, `onFailure` and `onError`.
+All of the above interfaces provide 3 methods, `onSuccess`, `onFailure` and `onError`.
+
 For example, `TransactionFinished` will have to implement these methods.
 
 ```Java
@@ -56,9 +57,13 @@ public void onError(Throwable error) {
 }
 ```
 
-## Initialisation
+### Initialization
 
-To initialize the core SDK, just use these codes.
+To initialize the core SDK, you need to pass the following
+
+1. Context
+2. CLIENT_KEY: For making tokenization requests to Veritrans  (Found in the MAP)
+3. BASE_URL: Base URL of the Merchant server.
 
 ```Java
 SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
@@ -66,12 +71,11 @@ SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
     .buildSDK();
 ```
 
-
-### Common request information
+#### Common request information
 
 These are common parameters which are required in all types of transaction.
 
-#### Set customer details 
+##### Set customer details
 
 **CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
 
@@ -81,7 +85,9 @@ CustomerDetails customer = new CustomerDetails(String firstName, String lastName
 transactionRequest.setCustomerDetails(customer);
 ```
 
-#### Set Item details
+
+##### Set Item details
+
 
 **ItemDetails** class holds information about item purchased by user. TransactionRequest takes an array list of item details. To set this in TransactionRequest use following code -
 
@@ -98,7 +104,9 @@ itemDetailsList.add(itemdetails2);
 transactionRequest.setItemDetails(itemDetailsList);
 ```
 
-#### Set Billing Address
+
+##### Set Billing Address
+
 
 **BillingAddress** class holds information about billing. TransactionRequest takes an array list of billing details. To set this in TransactionRequest use following code -
 
@@ -116,7 +124,7 @@ billingAddressList.add(billingAddress2);
 transactionRequest.setBillingAddressArrayList(billingAddressList);
 ```
 
-#### Set Shipping Address
+##### Set Shipping Address
 
 **ShippingAddress** class holds information about shipping address. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
 
@@ -134,7 +142,7 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-#### Set Bill Info 
+##### Set Bill Info
 
 **BillInfoModel** class holds information about billing information that will be shown at billing details.
 
@@ -203,6 +211,7 @@ You have to implement `CheckoutCallback` when make a chackout to merchant server
 
 Do the checkout using this code.
 
+
 ```Java
 MidtransSDK.getInstance().checkout(new CheckoutCallback() {
     @Override
@@ -243,53 +252,3 @@ Implement `TransactionOptionsCallback`.
 
     public void onError(Throwable error);
 ```
-
-
-### Credit Card
-
-To implement credit card payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage).
-
-There are some optional features for Credit Card Payment.
-
-- [Offers or Promotion](https://github.com/veritrans/veritrans-android/wiki/Offers-for-credit-cards)
-- [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
-
-### Bank Transfer
-
-To implement bank transfer payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage).
-
-### KlikBCA
-
-To implement KlikBCA payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage).
-
-### BCA Klikpay
-
-To implement BCA Klikpay payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage).
-
-### Mandiri Clickpay
-
-To implement Mandiri Click payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage).
-
-### Mandiri E-Cash
-
-To implement Mandiri E-Cash payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-E-Cash-Payment-Usage).
-
-### Mandiri Bill
-
-To implement Mandiri Bill payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage).
-
-### Epay BRI
-
-To implement Epay BRI payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage).
-
-### CIMB Clicks
-
-To implement CIMB Clicks payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage).
-
-### Indosat Dompetku
-
-To implement Indosat Dompetku payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage).
-
-### Indomaret
-
-To implement Indomaret payment read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage).

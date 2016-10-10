@@ -1,12 +1,10 @@
-# Overview
-
 There are two banks supported at this SDK.
 
 - BCA
 - Permata
 - Other Banks (Using Permata)
 
-# Implementation
+### Implementation
 We provide interface for transaction callback. You just need to implement TransactionCallback when make a transaction to get transaction response.
 It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
 
@@ -23,7 +21,7 @@ public interface TransactionCallback {
 }
 ```
 
-## Start the payment
+#### Start the payment
 for transaction using bank transfer, You can use methods API of midtrans SDK below
 ```Java
 //bank transfer BCA
@@ -62,7 +60,7 @@ midtransSDK.paymentUsingBankTransferPermata(
 );
 ```
 
-## Get Virtual Account Information
+#### Get Virtual Account Information
 
 User need to get the virtual account number. It is provided in `TransactionResponse`.
 

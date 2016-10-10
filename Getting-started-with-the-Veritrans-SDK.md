@@ -1,30 +1,46 @@
 Veritrans SDK is a library that simplifies the process of making transactions on [Veritrans Payment gateway](https://veritrans.co.id).
 
-### Transaction Flow
+## Transaction Flow
 
-There are three parties involved in the payment process for making a payment:
+> There are four parties involved in the payment process for making a payment:
 
-1. Merchant Server Backend (Implemented by the app author)
-2. Customers (Who are making the payment on their mobile devices)
-3. Veritrans (Payment Gateway)
+> 1. Merchant Server: The merchant backend implementation
+> 2. Customers
+> 3. Veritrans Backend(Payment Processor)
+> 4. Veritrans Mobile SDK
+
+> ## Transaction flow
+
+> **Checkout**
+
+> 1. Customer clicks the Checkout button on the Host application and the app makes a request to the Merchant Server
+
+> **Token Negotiation**
+
+> 2. Merchant Server makes a request to Veritrans server with Order Information
+> 3. Veritrans responds with a valid transaction token to Merchant server
+> 4. Merchant server forwards the token to the Mobile SDK
+
+> **Retrive Payment Information**
+
+> 5. Mobile SDK requests payment/merchant information based on the token
+> 6. Mobile SDK renders the payment Options and payment information to make the payment
+
+> **Payment**
+
+> 7. Customers selects the payment method and the payment details and clicks "Pay"
+> 8. Mobile SDK sends the Charge request to the Veritrans Backend for payment Processing.
+
+
+> **Payment Confirmation**
+> 9. Mobile SDK receives the response from the Veritrans Backend and triggers the handler on Mobile App with success/failure/pending status
+> 10. Veritrans Backend sends a notification to the Merchant backend confirming the completion of transaction.
 
 ![Transaction Flow Figure](https://dl.dropboxusercontent.com/u/16784960/graphic%20assets-1.jpg "Transaction Flow Figure")
 
-#### Steps in a mobile transaction
-
-1. **Checkout**: Mobile app send Customers details and Payment Request (purchased product details) to merchant Snap server.
-2. **Redirect Checkout** : Merchant Server redirect the checkout data to merchant Snap Server.
-3. **Provide Token** : Snap server provide response an `authentication_token` to merchant server.
-4. **Redirect Token** : Merchant Server redirect `authentication_token` from Snap server to Mobile app
-5. **Get Payment option**  : Mobile App get available payment options by sending`authentication_token`  to Snap server 
-6. **Provide Transaction Options** : Snap Server provide response transaction options to mobile apps.
-7. **Pay** : User clicks pay 
-8. **Charge transaction** : Mobile Apps charge the payment by sending transaction request and `authentication_token` to Snap token
-9. **Provide Charge Response** : Snap Server send the charge response to mobile app.
-10. **Notify Transaction** : Snap Server notify the transaction status to merchant Snap server.
-
 
 ### Payment types Supported
+
 1. Credit/Debit Cards - Support for making payments via credit cards and or debit cards using our `two-clicks` feature. We support `Visa`, `Mastercard`, `American Express` and `JCB`
 2. [Mandiri ClickPay](http://www.bankmandiri.co.id/article/faq-ib.aspx)
 3. [CIMB Clicks](https://www.cimbclicks.co.id/)

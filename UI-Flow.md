@@ -1,5 +1,3 @@
-# Overview
-
 In this flow SDK provides an UI to take required information from user to execute transaction.
 
 To perform transaction using this, follow the steps given below:
@@ -10,27 +8,31 @@ To perform transaction using this, follow the steps given below:
 4. Specify which transaction method that is supported by merchant.
 5. Call the startPaymentUiFlow().
 
-# Usage
+#### Usage
 
 Besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
 
-## Initialisation
+##### Initialization
 
-To initialize the UI flow SDK, use these codes.
+To initialize the UI flow SDK, you need to pass the following
+
+1. CLIENT_KEY: For making tokenization requests to Veritrans  (Found in the MAP)
+2. BASE_URL: Base URL of the Merchant server.
+
 
 ```Java
 SdkUIFlowBuilder.init(this, CLIENT_KEY, BASE_URL, new TransactionFinishedCallback() {
-	@Override
+    @Override
    public void onTransactionFinished(TransactionResult result) {
        // Handle finished transaction here.
    }
 })
-		.setExternalScanner(new ScanCard()) // initialization for using external scancard
-		.enableLog(true)
-		.setDefaultText("open_sans_regular.ttf")
-		.setSemiBoldText("open_sans_semibold.ttf")
-		.setBoldText("open_sans_bold.ttf")
-		.buildSDK();
+        .setExternalScanner(new ScanCard()) // initialization for using external scancard
+        .enableLog(true)
+        .setDefaultText("open_sans_regular.ttf")
+        .setSemiBoldText("open_sans_semibold.ttf")
+        .setBoldText("open_sans_bold.ttf")
+        .buildSDK();
 ```
 
 ## Theme Customization
@@ -102,4 +104,3 @@ To use default UI for Charging Transactions, you can call `startPaymentUiFlow` u
 // start ui flow using activity context
 mMidtransSDK.startPaymentUiFlow(context);
 ```
-

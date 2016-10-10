@@ -1,5 +1,3 @@
-# Overview
-
 BCA Klikpay used webview to redirect users to the payment page provided by BCA.
 
 # Implementation

@@ -1,5 +1,3 @@
-# Overview
-
 This payment methods require user to input token APPLI response from Mandiri.
 
 # Implementation
