@@ -2,7 +2,7 @@
 ### The Merchant server
 
 Merchants need to implement the following web services for SDK to work correctly.
-Note all the below take and accept Content-Type `JSON`
+Note all the below accept and return Content-Type `JSON`
 
 ```
 Content-Type: application/json
