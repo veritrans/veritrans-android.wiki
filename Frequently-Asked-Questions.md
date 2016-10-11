@@ -1,16 +1,16 @@
 We constantly make improvements to the SDK, so if you are currently using an older version, make sure to update to the newest version.
 
 ## What is a merchant server?
-Veritrans Mobile SDK requires merchant to have a server-side implementation to store SERVER_KEY and make charge request. As an implementation reference, we provide merchant server sample [on this repo](https://github.com/veritrans/mobile-merchant-server).
+Veritrans Mobile SDK requires merchant to have a server-side implementation to store SERVER_KEY and make charge request. As an implementation reference, please take a look at [this wiki](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server).
 
 ## Why can't I charge directly from mobile app?
 For security reason, merchant is not allowed to store SERVER KEY on client/mobile app. Therefore charging should only be done from merchant server.
 
 ## Can I get merchant server reference implementation in PHP?
-Unfortunately we only provide sample implementation in node.js. If you want to use PHP, you can build one by yourself by following the flow [here](https://github.com/veritrans/veritrans-android/wiki/Getting-started-with-the-Veritrans-SDK) and take a look at the [veritrans PHP sample code](http://docs.veritrans.co.id/en/vtdirect/integration_cc.html)
+please check [this](https://github.com/veritrans/veritrans-php/tree/snap) out
 
 ## What is MERCHANT_BASE_URL?
-It is the URL of your merchant server.
+It is the URL of your merchant server (backend).
 
 ## Why did I get Mixpanel token error?
 This error will not happen if you use the build that we have provided on [bintray](https://bintray.com/pt-midtrans). If for some reason you don't want to use the build that we have provided, you need to add your own mixpanel token by signing up to mixpanel first.
