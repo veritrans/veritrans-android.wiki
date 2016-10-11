@@ -18,5 +18,6 @@
     - [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
 - [Widgets](https://github.com/veritrans/veritrans-android/wiki/Midtrans-Payment-Widget)
+- [Implementation for Merchant Server](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server)
 - [FAQ](https://github.com/veritrans/veritrans-android/wiki/Frequently-Asked-Questions)
 - [How to Build SDK from Source](https://github.com/veritrans/veritrans-android/wiki/How-to-Build-SDK-from-Source)
