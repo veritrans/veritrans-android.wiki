@@ -183,10 +183,10 @@ transactionRequest.setBillingAddressArrayList(BILLING_ADDRESS_LIST);
 transactionRequest.setShippingAddressArrayList(SHIPPING_ADDRESS_LIST);
 ```
 
-Then set the `transactionRequest` into `VeritransSDK` instance.
+Then set the `transactionRequest` into `MidtransSDK` instance.
 
 ```Java
-VeritransSDK.getVeritransSDK().setTransactionRequest(transactionRequest);
+MidtransSDK.getInstance().setTransactionRequest(transactionRequest);
 ```
 
 ### Get Checkout Token
