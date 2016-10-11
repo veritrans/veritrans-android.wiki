@@ -22,10 +22,11 @@ Authorization: Basic Base64(SERVER_KEY + :)
 ```
 
 - Request will be sent to checkout / create transaction endpoint at [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). 
+- Note the above request does not go to `api.veritrans.co.id` but to `app.veritrans.co.id`
 
 ```
 Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/pay
-Production Endpoint: https://app.midtrans.com/snap/v1/pay
+Production Endpoint: https://app.veritrans.co.id/snap/v1/pay
 ```
 
 #### Optional
