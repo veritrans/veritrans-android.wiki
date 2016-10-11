@@ -10,17 +10,17 @@ Just add this line into your `build.gradle` dependencies.
 
 ```Groovy
 // Sandbox
-compile 'com.midtrans:widget:1.0.0-SANDBOX'
+compile 'com.midtrans:widget:VERSION-SANDBOX'
 
 // Production
-compile 'com.midtrans:widget:1.0.0'
+compile 'com.midtrans:widget:VERSION'
 ```
 
 **Tips** : If you use different product flavor for sandbox/development and production, use both with different compile strategy.
 
 ```Groovy
-developmentCompile 'com.midtrans:widget:1.0.0-SANDBOX'
-productionCompile 'com.midtrans:widget:1.0.0'
+developmentCompile 'com.midtrans:widget:VERSION-SANDBOX'
+productionCompile 'com.midtrans:widget:VERSION'
 ```
 
 ## Implementation
