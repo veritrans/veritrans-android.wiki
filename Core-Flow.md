@@ -1,69 +1,24 @@
-This flow assumes that the App Developer implements the User interface necessary for receiving user inputs to and library only provides the payments infrastructure.
+# Core Flow Implementation Guide
 
-To perform transaction using core, follow the steps given below:
+## Installation
 
-1. Set transaction request information to SDK.
-2. Setup `TransactionCallback` to catch the transaction results.
-3. Call the implemented method of the desired payment mode.
+Add midtrans bintray repository in your `build.gradle`.
 
-### Differences between core flow and the UI flow.
+*Sandbox Dependencies*
 
-The main difference between the core and UI flow is that
-
-* Get payment response -
-  * In Core Flow - Use TransactionCallback
-  * In UI Flow - Use TransactionFinishedCallback
-
-* Payment Selection Method -
-  * In Core Flow - Call paymentUsingXXX().
-  * In UI Flow - Call startPaymentUiFlow() to see all specified payment methods.
-
-####  Usage
-<aside class="notice"> In this version you don't need to use event bus,we've replaced it with basic java callbacks, to make the SDK usage easier and the footprint smaller.
-</aside>
-
-Each API usage has its own `Callback` interface to capture finished API access. Please implement one of this callback interface that accessing the SDK.
-
-
-* `CheckoutCallback`
-* `TransactionOptionsCallback`
-* `CardTokenCallback`
-* `TransactionCallback`
-* `SaveCardCallback`
-* `GetCardCallback`
-* `CardRegistrationCallback`
-* `TransactionFinishedCallback`
-
-All of the above interfaces provide 3 methods, `onSuccess`, `onFailure` and `onError`.
-
-For example, `TransactionFinished` will have to implement these methods.
-
-```Java
-//transaction success with response body
-@Override
-public void onSuccess(TransactionResponse response) {
-// actionSuccess(response);
-}
-//transaction failed with response body and the reason
-@Override
-public void onFailure(TransactionResponse response, String reason) {
-// actionFailure(response, reason);
-}
-
-//general error(on network unavailable, on transaction failed, on callback unimplemented etc)
-@Override
-public void onError(Throwable error) {
-// actionError(error);
-}
+```Groovy
+compile 'com.midtrans.corekit:$VERSION-SANDBOX'
 ```
 
-### Initialization
+*Production Dependencies*
 
-To initialize the core SDK, you need to pass the following
+```Groovy
+compile 'com.midtrans.corekit:$VERSION'
+```
 
-1. Context
-2. CLIENT_KEY: For making tokenization requests to Veritrans  (Found in the MAP)
-3. BASE_URL: Base URL of the Merchant server.
+## Initialise SDK
+
+This can be implemented in application or your main activity class.
 
 ```Java
 SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
@@ -71,29 +26,49 @@ SdkCoreFlowBuilder.init(CONTEXT, CLIENT_KEY, BASE_URL)
     .buildSDK();
 ```
 
-#### Common request information
+Note:
 
-These are common parameters which are required in all types of transaction.
+- `CONTEXT` is application or activity context
+- `CLIENT_KEY` is Veritrans Client Key (from MAP)
+- `BASE_URL` is merchant server URL. 
+	- For merchant server implementation please see [this page](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server).
 
-##### Set customer details
-
-**CustomerDetails** class holds information about customer. To set information about customer in TransactionRequest use following code -
+To get SDK instance you can use this:
 
 ```Java
-CustomerDetails customer = new CustomerDetails(String firstName, String lastName, String email, String phone);
-// Set customer details on
-transactionRequest.setCustomerDetails(customer);
+MidtransSDK midtransSDK = MidtransSDK.getInstance();
 ```
 
+## Initialise Transaction Request
 
-##### Set Item details
+Before using this SDK to pay, you must set the transaction request into SDK instance.
 
+### Transaction Details (Required)
 
-**ItemDetails** class holds information about item purchased by user. TransactionRequest takes an array list of item details. To set this in TransactionRequest use following code -
+`TRANSACTION_ID` and `TOTAL_AMOUNT` was required to create a transaction request.
 
 ```Java
-ItemDetails itemDetails1 = new CustomerDetailsItemDetails(String id, double price, double quantity, String name);
-ItemDetails itemDetails2 = new CustomerDetailsItemDetails(String id, double price, double quantity, String name);
+TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TOTAL_AMOUNT);
+```
+
+### Customer Details (Optional)
+
+Customer Details was optional when creating transaction request.
+
+```Java
+CustomerDetails customer = new CustomerDetails(FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER);
+
+transactionRequest.setCustomerDetails(customer);
+```
+Note: This was assumed that you have created `transactionRequest` object using required parameters.
+
+### Item Details (Optional)
+
+ItemDetails class holds information about item purchased by user. TransactionRequest takes an array list of item details. 
+
+```Java
+ItemDetails itemDetails1 = new ItemDetails(ITEM_ID_1, ITEM_PRICE_1, ITEM_QUANTITY_1, ITEM_NAME_1);
+ItemDetails itemDetails2 = new ItemDetails(ITEM_ID_2, ITEM_PRICE_2, ITEM_QUANTITY_2, ITEM_NAME_2);
 
 // Create array list and add above item details in it and then set it to transaction request.
 ArrayList<ItemDetails> itemDetailsList = new ArrayList<>();
@@ -104,16 +79,16 @@ itemDetailsList.add(itemdetails2);
 transactionRequest.setItemDetails(itemDetailsList);
 ```
 
+Note: This was assumed that you have created `transactionRequest` object using required parameters.
 
-##### Set Billing Address
+### Billing Address (Optional)
 
-
-**BillingAddress** class holds information about billing. TransactionRequest takes an array list of billing details. To set this in TransactionRequest use following code -
+BillingAddress class holds information about billing. TransactionRequest takes an array list of billing details.
 
 ```Java
-BillingAddress billingAddress1 = new BillingAddress(String firstName, String lastName, String address, String city, String postalCode, String phone, String countryCode);
+BillingAddress billingAddress1 = new BillingAddress(FIRST_NAME_1, LAST_NAME_1, ADDRESS_1, CITY_1, POSTAL_CODE_1, PHONE_NUMBER_1, COUNTRY_CODE_1);
 
-BillingAddress billingAddress2 =new BillingAddress(String firstName, String lastName, String address, String city, String postalCode, String phone, String countryCode);
+BillingAddress billingAddress2 =new BillingAddress(FIRST_NAME_2, LAST_NAME_2, ADDRESS_2, CITY_2, POSTAL_CODE_2, PHONE_NUMBER_2, COUNTRY_CODE_2);
 
 // Create array list and add above billing details in it and then set it to transaction request.
 ArrayList<BillingAddress> billingAddressList = new ArrayList<>();
@@ -124,14 +99,16 @@ billingAddressList.add(billingAddress2);
 transactionRequest.setBillingAddressArrayList(billingAddressList);
 ```
 
-##### Set Shipping Address
+Note: This was assumed that you have created `transactionRequest` object using required parameters.
 
-**ShippingAddress** class holds information about shipping address. TransactionRequest takes an array list of shipping details. To set this in TransactionRequest use following code -
+### Shipping Address (Optional)
+
+ShippingAddress class holds information about shipping address. TransactionRequest takes an array list of shipping details.
 
 ```Java
-ShippingAddress shippingAddress1 = new ShippingAddress(String firstName, String lastName, String address, String city, String postalCode, String phone, String countryCode);
+ShippingAddress shippingAddress1 = new ShippingAddress(FIRST_NAME_1, LAST_NAME_1, ADDRESS_1, CITY_1, POSTAL_CODE_1, PHONE_NUMBER_1, COUNTRY_CODE_1);
 
-ShippingAddress shippingAddress2 =new ShippingAddress(String firstName, String lastName, String address, String city, String postalCode, String phone, String countryCode);
+ShippingAddress shippingAddress2 =new ShippingAddress(FIRST_NAME_2, LAST_NAME_2, ADDRESS_2, CITY_2, POSTAL_CODE_2, PHONE_NUMBER_2, COUNTRY_CODE_2);
 
 // Create array list and add above shipping details in it and then set it to transaction request.
 ArrayList<BillingAddress> shippingAddressList = new ArrayList<>();
@@ -142,11 +119,9 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-##### Set Bill Info
+### Bill Info (Optional) 
 
-**BillInfoModel** class holds information about billing information that will be shown at billing details.
-
-To set this in TransactionRequest use following code -
+BillInfoModel class holds information about billing information that will be shown at billing details.
 
 ```Java
 BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
@@ -154,101 +129,103 @@ BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
 transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
-####  Setting Transaction Details
+## Set Transaction Request into SDK Instance
 
-Set required transaction information to sdk instance.
+After creating transaction request, you must set it into SDK instance.
 
-TransactionRequest contains following information
-
-- Order Id - _unique order id to identify this transaction_.
-- Amount - _amount to charge_.
-- Customer details - _holds an information about customer like name , email and phone_.
-- Item details - _ holds an information about purchased item, like item id, price etc_.
-- Billing Address - _holds an address information like city , country, zip code etc_.
-- Shipping Address - _holds an address information like city , country, zip code etc_.
-- Bill information - _contains custom details in key-value that you want to display on bill print.
-
-All of the above parameters are not nesseccessary to set, It depends on which type of payment method you want to execute. To get more information about required paramter see http://docs.veritrans.co.id/en/api/methods.html#Charge .
-Sdk will throw error message in case you missed some information right before starting an payment flow.
-
-Create instance of **TransactionRequest** class.
-
-```Java
-TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TOTAL_AMOUNT);
-// Optional Parameters
-transactionRequest.setCustomerDetails(CUSTOMER_DETAILS);
-transactionRequest.setItemDetails(ITEM_DETAIL_LIST);
-transactionRequest.setBillInfoModel(BILL_INFO);
-transactionRequest.setBillingAddressArrayList(BILLING_ADDRESS_LIST);
-transactionRequest.setShippingAddressArrayList(SHIPPING_ADDRESS_LIST);
 ```
-
-Then set the `transactionRequest` into `MidtransSDK` instance.
-
-```Java
 MidtransSDK.getInstance().setTransactionRequest(transactionRequest);
 ```
 
-### Get Checkout Token
+Note: `transactionRequest` is `TransactionRequest` object created in previous step.
 
-After set the transaction details, you must checkout your transaction and get a `authentication_token` by using this function to be able to proceed the payment.
+## Checkout Transaction
 
-**Note : This is must do process before do the payment charging because the charging needs the checkout token.**
-
-### Setup CheckoutCallback handler for Checkout Token
-
-You have to implement `CheckoutCallback` when make a chackout to merchant server. There will be three implemented methods.
-
-```Java
-    public void onSuccess(Token token);
-
-    public void onFailure(Token token, String reason);
-
-    public void onError(Throwable error);
-```
-
-### Proceed to Checkout a Transaction
-
-Do the checkout using this code.
-
+This is starting point when doing a payment. Basically, you just need to call `checkout` from SDK instance and pass a `CheckoutCallback` parameter.
 
 ```Java
 MidtransSDK.getInstance().checkout(new CheckoutCallback() {
     @Override
     public void onSuccess(Token token) {
-    //acton when Successed
+    	// Checkout token will be used to charge the transaction later
+    	String checkoutToken = token.getTokenId();
+    	// Action when succeded
     }
 
     @Override
     public void onFailure(Token token, String reason) {
-    //action whe  failed
+	    // Action when failed
     }
 
     @Override
     public void onError(Throwable error) {
-    //action when error
+	    // Action when error
     }
 });
 ```
 
-### Payment Options
+## Get Enabled Transaction
 
-There are several payment methods supported by this SDK.
+After done the checkout, you can get Transaction details including enabled transaction options by using `getTransactionOptions` from SDK instance.
 
-### Get Enabled Transaction Options
-
-To get all enabled payment methods (also full transaction details) you can use `getTransactionOptions` function from `MidtransSDK` instance with a `authentication_token`.
+This transaction options will be helpful if you're using custom UI to show all enabled payments from MAP.
 
 ```Java
-MidtransSDK.getInstance().getTransactionOptions();
+MidtransSDK.getInstance().getTransactionOptions(tokenId, new TransactionOptionsCallback() {
+	@Override
+	public void onSuccess(Transaction transaction) {
+		// List of enabled payment method string
+		List<String> enabledMethods = transaction.getTransactionData().getEnabledPayments();
+	}
+
+	@Override
+   public void onFailure(Transaction transaction, String reason) {
+   }
+
+	@Override
+   public void onError(Throwable error) {
+   }
+});
 ```
 
-Implement `TransactionOptionsCallback`.
+Table of payment codes returned from `getTransactionOptions`
 
-```Java
-    public void onSuccess(Transaction transaction);
+| Payment Code     | Payment Name           |
+| ---------------- | ---------------------- |
+| credit_card      | Credit Card            |
+| permata_va       | Bank Transfer Permata  |
+| bca_va           | Bank Transfer BCA      |
+| all_va           | Bank Transfer All Bank |
+| echannel         | Mandiri Bill           |
+| bca_klikpay      | BCA Klikpay            |
+| bca_klikbca      | KlikBCA                |
+| mandiri_clickpay | Mandiri Clickpay       |
+| mandiri_ecash    | Mandiri E-Cash         |
+| bri_epay         | BRI E-Pay              |
+| cimb_clicks      | CIMB Clicks            |
+| telkomsel_cash   | Telkomsel Cash         |
+| indosat_dompetku | Indosat Dompet         |
+| xl_tunai         | XL Tunai               |
+| cstore           | Indomaret              |
+| kioson           | Kioson                 |
 
-    public void onFailure(Transaction transaction, String reason);
+## Charge Transaction
 
-    public void onError(Throwable error);
-```
+To charge a transaction, you need a checkout token to identify which transaction will be paid and payment parameters that is unique to each payment methods.
+
+Please see the charge implementation by each method below.
+
+- [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
+	- [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
+- [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
+- [KlikBCA](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage)
+- [BCA Klikpay](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage)
+- [Mandiri Clickpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage)
+- [Mandiri E-Cash](https://github.com/veritrans/veritrans-android/wiki/Mandiri-E-Cash-Payment-Usage)
+- [Mandiri Billpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage)
+- [Epay BRI](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage)
+- [CIMB Clicks](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage)
+- [Indosat Dompetku](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage)
+- [Telkomsel Cash](https://github.com/veritrans/veritrans-android/wiki/Telkomsel-Cash-Payment-Usage)
+- [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
+- [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
