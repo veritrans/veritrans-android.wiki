@@ -1,11 +1,11 @@
-### Credit Card Payment
+# Credit Card Payment
 
 Credit card payment has several steps to do the charging.
 
 1. _Tokenize_ - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
 2. _Charging_ - Use the token in step 1 to do the payment.
 
-#### Card Type details
+## Card Type details
 
 There are **3 types** of flow for **credit card payments**.
 
@@ -15,7 +15,7 @@ There are **3 types** of flow for **credit card payments**.
 
 **Notes**
 
-* For 1) and 2) some API must be implemented on the Merchant server backend. See [Merchant Server Reference Implementation](https://github.com/veritrans/mobile-merchant-server) for more information.
+* For 1) and 2) some API must be implemented on the Merchant server backend. See [Merchant Server Implementation Guide](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server) for more information.
 * These features are available on special MID's from Banks and may not be available to all merchants. We will go in detail about these flows ahead.
 * For **normal flow** we can do secure and Insecure way.
     * Secure : With 3d secure validation.
@@ -25,7 +25,7 @@ There are **3 types** of flow for **credit card payments**.
 To set the card click type and the secure mode of the transaction use code below.
 
 ```Java
-transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
+MidtransSDK.getTransactionRequest().setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
 
 CARD_CLICK_TYPE - type of card use these resource strings:
 
@@ -36,54 +36,45 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 IS_SECURE - set to true if using 3D secure
 ```
 
-#### Tokenize Credit Card Details
-We provide interface to make tokenize.. You  need to implement `CardTokenCallback` when make a tokenize to get card token.
-It contains three implemented methods `onSuccess`, `onFailure` and `onError`.
+## Create Tokenize Request
 
-```Java
-public interface CardTokenCallback {
-
-    public void onSuccess(TokenDetailsResponse response);
-
-    public void onFailure(TokenDetailsResponse response, String reason);
-
-    public void onError(Throwable error);
-}
-```
-
-On success of get token api call, it will return token id and other parameters in `TokenDetailsResponse` response.
-
-If secure flow is available then it will return redirect_url which will take user to web page for 3d secure validation.
-
-To start the tokenize call code below.
+You must create a tokenize request by using customer credit card details before doing the tokenize.
 
 ```Java
 // CardTokenRequest class contains card details required for getting token.
-CardTokenRequest cardTokenRequest = new CardTokenRequest(cardNumber, cvv, month, year, midtransSDK.getClientKey());
+CardTokenRequest cardTokenRequest = new CardTokenRequest(CARD_NUMBER, CARD_CVV_NUMBER, EXPIRY_MONTH, EXPIRY_YEAR, CLIENT_KEY);
 // Optional mode
-cardTokenRequest.setIsSaved(true); // Set to true if this token will be used later (one click or two click)
-cardTokenRequest.setTwoClick(true); // Set to true if using two click
+cardTokenRequest.setIsSaved(IS_SAVED); // Set to true if this token will be used later (one click or two click)
+cardTokenRequest.setTwoClick(IS_TWO_CLICK); // Set to true if using two click
 cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click
-// Start the tokenize
+```
+
+## Tokenize Credit Card Details
+
+Using tokenize request created in previous step you can proceed to do the tokenize.
+
+```Java
 MidtransSDK.getInstance().getCardToken(cardTokenRequest, new CardTokenCallback() {
     @Override
     public void onSuccess(TokenDetailsResponse response) {
-        //actionGetCardTokenSuccess(response);
+        // Card token will be used to charge the payment
+        String cardToken = response.getTokenId();
+        // Success action here
     }
 
     @Override
     public void onFailure(TokenDetailsResponse response, String reason) {
-        //actionGetCardTokenFailure(response, reason);
+        // Failure action here
     }
 
     @Override
     public void onError(Throwable error) {
-        //actionGetCardTokenError(error);
+        // Error action here
     }
 });
 ```
 
-##### Handle 3D Secure Authorization
+### Handle 3DS (If using secure mode)
 
 If you use secure mode when doing tokenize, you will get redirect URL on `TokenDetailsResponse`.
 
@@ -126,43 +117,26 @@ class VeritransWebViewClient extends WebViewClient {
 webView.setWebViewClient(new VeritransWebViewClient());
 ```
 
-#### Payment(Charge) using Credit/Debit card
 
-We provide interface to make this easier. You just need to implement `TransactionCallback` in your class.
+## Charge Payment
 
-It contains four implemented methods onSuccess, onFailure and two general callback methods.
-
-```Java
-public interface TransactionCallback {
-
-    public void onSuccess(TransactionResponse response);
-
-    public void onFailure(TransactionResponse response, String reason);
-
-    public void onError(Throwable error);
-}
-```
-
-To start the payment, you need a `checkout_token`.
+Using Card Token from previous step and checkout token from [this step](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#checkout-transaction) you can start charging the transaction.
 
 ```Java
-MidtransSDK.getInstance().paymentUsingCard(AUTHENTICATION_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
-        @Override
-        public void onSuccess(TransactionResponse response) {
-        // actionSuccess(response);
-        }
+MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
+	@Override
+	public void onSuccess(TransactionResponse response) {
+		// Success Action here
+	}
 
-        @Override
-        public void onFailure(TransactionResponse response, String reason) {
-        // actionFailure(response, reason);
-        }
-
-        @Override
-        public void onError(Throwable error) {
-        // actionError(error);
-        }
-    }
-);
+	@Override
+	public void onFailure(TransactionResponse response, String reason) {
+		// Failure Action here
+	}
+	
+	@Override
+	public void onError(Throwable error) {
+		// Error Action here
+	}
+});
 ```
-
-After successful transaction card information will be saved, if user permits. In `TransactionResponse` a *saved_token_id* field contains a new token that can be stored and reused in future transaction.
