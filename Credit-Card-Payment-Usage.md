@@ -1,11 +1,11 @@
-# Credit Card Payment
+### Credit Card Payment
 
 Credit card payment has several steps to do the charging.
 
 1. _Tokenize_ - Wrap and encrypt your secure credit card information to one time token that will be used for charging.
 2. _Charging_ - Use the token in step 1 to do the payment.
 
-## Card Type details
+#### Card Type details
 
 There are **3 types** of flow for **credit card payments**.
 
@@ -36,7 +36,7 @@ CARD_CLICK_TYPE - type of card use these resource strings:
 IS_SECURE - set to true if using 3D secure
 ```
 
-## Create Tokenize Request
+#### Create Tokenize Request
 
 You must create a tokenize request by using customer credit card details before doing the tokenize.
 
@@ -49,7 +49,7 @@ cardTokenRequest.setTwoClick(IS_TWO_CLICK); // Set to true if using two click
 cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click
 ```
 
-## Tokenize Credit Card Details
+#### Tokenize Credit Card Details
 
 Using tokenize request created in previous step you can proceed to do the tokenize.
 
@@ -74,7 +74,7 @@ MidtransSDK.getInstance().getCardToken(cardTokenRequest, new CardTokenCallback()
 });
 ```
 
-### Handle 3DS (If using secure mode)
+##### Handle 3DS (If using secure mode)
 
 If you use secure mode when doing tokenize, you will get redirect URL on `TokenDetailsResponse`.
 
@@ -118,25 +118,25 @@ webView.setWebViewClient(new VeritransWebViewClient());
 ```
 
 
-## Charge Payment
+#### Charge Payment
 
 Using Card Token from previous step and checkout token from [this step](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#checkout-transaction) you can start charging the transaction.
 
 ```Java
 MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
-	@Override
-	public void onSuccess(TransactionResponse response) {
-		// Success Action here
-	}
+    @Override
+    public void onSuccess(TransactionResponse response) {
+        // Success Action here
+    }
 
-	@Override
-	public void onFailure(TransactionResponse response, String reason) {
-		// Failure Action here
-	}
-	
-	@Override
-	public void onError(Throwable error) {
-		// Error Action here
-	}
+    @Override
+    public void onFailure(TransactionResponse response, String reason) {
+        // Failure Action here
+    }
+
+    @Override
+    public void onError(Throwable error) {
+        // Error Action here
+    }
 });
 ```
