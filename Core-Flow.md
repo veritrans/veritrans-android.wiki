@@ -1,6 +1,6 @@
-# Core Flow Implementation Guide
+### Core Flow Implementation Guide
 
-## Installation
+#### Installation
 
 Add midtrans bintray repository in your `build.gradle`.
 
@@ -16,7 +16,7 @@ compile 'com.midtrans.corekit:$VERSION-SANDBOX'
 compile 'com.midtrans.corekit:$VERSION'
 ```
 
-## Initialise SDK
+#### Initialise SDK
 
 This can be implemented in application or your main activity class.
 
@@ -30,8 +30,8 @@ Note:
 
 - `CONTEXT` is application or activity context
 - `CLIENT_KEY` is Veritrans Client Key (from MAP)
-- `BASE_URL` is merchant server URL. 
-	- For merchant server implementation please see [this page](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server).
+- `BASE_URL` is merchant server URL.
+    - For merchant server implementation please see [this page](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server).
 
 To get SDK instance you can use this:
 
@@ -39,11 +39,11 @@ To get SDK instance you can use this:
 MidtransSDK midtransSDK = MidtransSDK.getInstance();
 ```
 
-## Initialise Transaction Request
+#### Initialize Transaction Request
 
-Before using this SDK to pay, you must set the transaction request into SDK instance.
+Before using the SDK to pay, you must set the transaction details into the SDK instance.
 
-### Transaction Details (Required)
+##### Transaction Details (Required)
 
 `TRANSACTION_ID` and `TOTAL_AMOUNT` was required to create a transaction request.
 
@@ -51,7 +51,7 @@ Before using this SDK to pay, you must set the transaction request into SDK inst
 TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TOTAL_AMOUNT);
 ```
 
-### Customer Details (Optional)
+##### Customer Details (Optional)
 
 Customer Details was optional when creating transaction request.
 
@@ -62,9 +62,9 @@ transactionRequest.setCustomerDetails(customer);
 ```
 Note: This was assumed that you have created `transactionRequest` object using required parameters.
 
-### Item Details (Optional)
+##### Item Details (Optional)
 
-ItemDetails class holds information about item purchased by user. TransactionRequest takes an array list of item details. 
+ItemDetails class holds information about item purchased by user. TransactionRequest takes an array list of item details.
 
 ```Java
 ItemDetails itemDetails1 = new ItemDetails(ITEM_ID_1, ITEM_PRICE_1, ITEM_QUANTITY_1, ITEM_NAME_1);
@@ -81,7 +81,7 @@ transactionRequest.setItemDetails(itemDetailsList);
 
 Note: This was assumed that you have created `transactionRequest` object using required parameters.
 
-### Billing Address (Optional)
+##### Billing Address (Optional)
 
 BillingAddress class holds information about billing. TransactionRequest takes an array list of billing details.
 
@@ -101,7 +101,7 @@ transactionRequest.setBillingAddressArrayList(billingAddressList);
 
 Note: This was assumed that you have created `transactionRequest` object using required parameters.
 
-### Shipping Address (Optional)
+##### Shipping Address (Optional)
 
 ShippingAddress class holds information about shipping address. TransactionRequest takes an array list of shipping details.
 
@@ -119,7 +119,7 @@ shippingAddressList.add(shippingAddress1);
 transactionRequest.setShippingAddressArrayList(shippingAddressList);
 ```
 
-### Bill Info (Optional) 
+##### Bill Info (Optional)
 
 BillInfoModel class holds information about billing information that will be shown at billing details.
 
@@ -129,7 +129,7 @@ BillInfoModel billInfoModel = new BillInfoModel(BILL_INFO_KEY, BILL_INFO_VALUE);
 transactionRequest.setBillInfoModel(billInfoModel);
 ```
 
-## Set Transaction Request into SDK Instance
+#### Set Transaction Request into SDK Instance
 
 After creating transaction request, you must set it into SDK instance.
 
@@ -139,7 +139,7 @@ MidtransSDK.getInstance().setTransactionRequest(transactionRequest);
 
 Note: `transactionRequest` is `TransactionRequest` object created in previous step.
 
-## Checkout Transaction
+#### Checkout Transaction
 
 This is starting point when doing a payment. Basically, you just need to call `checkout` from SDK instance and pass a `CheckoutCallback` parameter.
 
@@ -147,24 +147,24 @@ This is starting point when doing a payment. Basically, you just need to call `c
 MidtransSDK.getInstance().checkout(new CheckoutCallback() {
     @Override
     public void onSuccess(Token token) {
-    	// Checkout token will be used to charge the transaction later
-    	String checkoutToken = token.getTokenId();
-    	// Action when succeded
+        // Checkout token will be used to charge the transaction later
+        String checkoutToken = token.getTokenId();
+        // Action when succeded
     }
 
     @Override
     public void onFailure(Token token, String reason) {
-	    // Action when failed
+        // Action when failed
     }
 
     @Override
     public void onError(Throwable error) {
-	    // Action when error
+        // Action when error
     }
 });
 ```
 
-## Get Enabled Transaction
+#### Get Enabled Transaction
 
 After done the checkout, you can get Transaction details including enabled transaction options by using `getTransactionOptions` from SDK instance.
 
@@ -172,17 +172,17 @@ This transaction options will be helpful if you're using custom UI to show all e
 
 ```Java
 MidtransSDK.getInstance().getTransactionOptions(tokenId, new TransactionOptionsCallback() {
-	@Override
-	public void onSuccess(Transaction transaction) {
-		// List of enabled payment method string
-		List<String> enabledMethods = transaction.getTransactionData().getEnabledPayments();
-	}
+    @Override
+    public void onSuccess(Transaction transaction) {
+        // List of enabled payment method string
+        List<String> enabledMethods = transaction.getTransactionData().getEnabledPayments();
+    }
 
-	@Override
+    @Override
    public void onFailure(Transaction transaction, String reason) {
    }
 
-	@Override
+    @Override
    public void onError(Throwable error) {
    }
 });
@@ -209,23 +209,6 @@ Table of payment codes returned from `getTransactionOptions`
 | cstore           | Indomaret              |
 | kioson           | Kioson                 |
 
-## Charge Transaction
+#### Charge Transaction
 
 To charge a transaction, you need a checkout token to identify which transaction will be paid and payment parameters that is unique to each payment methods.
-
-Please see the charge implementation by each method below.
-
-- [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
-	- [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
-- [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
-- [KlikBCA](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage)
-- [BCA Klikpay](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage)
-- [Mandiri Clickpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage)
-- [Mandiri E-Cash](https://github.com/veritrans/veritrans-android/wiki/Mandiri-E-Cash-Payment-Usage)
-- [Mandiri Billpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Bill-Payment-Usage)
-- [Epay BRI](https://github.com/veritrans/veritrans-android/wiki/Epay-BRI-Payment-Usage)
-- [CIMB Clicks](https://github.com/veritrans/veritrans-android/wiki/CIMB-Clicks-Payment-Usage)
-- [Indosat Dompetku](https://github.com/veritrans/veritrans-android/wiki/Indosat-Dompetku-Payment-Usage)
-- [Telkomsel Cash](https://github.com/veritrans/veritrans-android/wiki/Telkomsel-Cash-Payment-Usage)
-- [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
-- [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
