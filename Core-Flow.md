@@ -51,7 +51,7 @@ Before using the SDK to pay, you must set the transaction details into the SDK i
 TransactionRequest transactionRequest = new TransactionRequest(TRANSACTION_ID, TOTAL_AMOUNT);
 ```
 
-##### Customer Details (Optional)
+##### Customer Details (Required)
 
 Customer Details was optional when creating transaction request.
 
