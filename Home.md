@@ -3,6 +3,7 @@
 - [SDK Installation](https://github.com/veritrans/veritrans-android/wiki/SDK-Installation)
 - [Core Flow](https://github.com/veritrans/veritrans-android/wiki/Core-Flow)
     - [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
+        - [Two Clicks](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Two-Clicks)
         - [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
     - [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
     - [KlikBCA](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage)
