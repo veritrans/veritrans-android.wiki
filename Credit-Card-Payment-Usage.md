@@ -115,6 +115,10 @@ class VeritransWebViewClient extends WebViewClient {
 
 // Set the VeritransWebViewClient on your WebView
 webView.setWebViewClient(new VeritransWebViewClient());
+// Enable JavaScript on your WebView
+webView.getSettings().setJavaScriptEnabled(true);
+// Load redirect URL on your WebView
+webView.loadUrl(redirectUrl);
 ```
 
 
