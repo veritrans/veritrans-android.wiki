@@ -211,6 +211,7 @@ cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID);
 cardTokenRequest.setTwoClick(true);
 cardTokenRequest.setSecure(true);
 cardTokenRequest.setGrossAmount(GROSS_AMOUNT);
+cardTokenRequest.setClientKey(VT_CLIENT_KEY);
 
 midtransSDK.getCardToken(cardTokenRequest, new CardTokenCallback() {
             @Override
