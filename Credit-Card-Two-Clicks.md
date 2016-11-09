@@ -1,13 +1,15 @@
 # Credit Card Two Clicks 
 
-Merchant Server Implementation **Required**.
-Please follow the implementation of merchant server [here](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server).
+For `two clicks` implementation, merchant server implementation is not required. 
+
+Note: 
+
+- Checkout still require merchant server.
+- Snap updated their engine so now they have feature to save card.
 
 To implement two clicks please follow steps below.
 
 ## First Transaction
-
-For the first transaction, after the payment users need to save the card to merchant server.
 
 ### Creating TransactionRequest
 
@@ -17,14 +19,13 @@ TransactionRequest request = new TransactionRequest(ORDER_ID, GROSS_AMOUNT);
 
 // Set credit card option parameters
 CreditCard creditCard = new CreditCard();
-creditCard.setSaveCard(true); // True if save card is enabled (to get the savedTokenId)
-creditCard.setSecure(true); // True if 3D Secure was enabled
+creditCard.setSaveCard(true); // True if save card is enabled (to get the savedTokenId). 
 
 request.setCreditCard(creditCard);
 
 MidtransSDK.getInstance().setTransactionRequest(request);
 
-MidtransSDK.getInstance().checkout(new CheckoutCallback() {
+MidtransSDK.getInstance().checkout(USER_ID, new CheckoutCallback() {
     @Override
     public void onSuccess(Token token) {
          // Handle success checkout
@@ -81,7 +82,9 @@ MidtransSDK.getInstance().getCardToken(cardTokenRequest, new CardTokenCallback()
 At the charge transaction, when charging you must set `IS_SAVE_CARD` parameter to `true`.
 
 ```Java
-MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
+CreditCardPaymentModel payment = new CreditCardPaymentModel(CARD_TOKEN, IS_SAVE_CARD);
+
+MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, payment, new TransactionCallback() {
     @Override
     public void onSuccess(TransactionResponse response) {
         // Success Action here
@@ -98,107 +101,56 @@ MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, CARD_TOKEN, IS_SAVE_C
     }
 });
 ```
-### Save `savedTokenId` to Merchant Server
-
-If you have implemented the merchant server you can save `savedTokenId` to your merchant server by passing string of `UserId`. It can be anything as long as it differentiate the user.
-
-#### Create SaveCardRequest
-
-First, create object of `SaveCardRequest` using `TransactionResponse` from previous step.
-
-```Java
-SaveCardRequest saveCardRequest = new SaveCardRequest();
-saveCardRequest.setCode(transactionResponse.getStatusCode());
-saveCardRequest.setMaskedCard(transactionResponse.getMaskedCard());
-saveCardRequest.setSavedTokenId(transactionResponse.getSavedTokenId());
-```
-
-#### Add into ArrayList
-
-Add it into an array if there's no saved card yet.
-
-```Java
-// This is example if you're using it for first time.
-ArrayList<SaveCardRequest> saveCardRequestList = new ArrayList<>();
-saveCardRequestList.add(saveCardRequest);
-// Then proceed to save updated array list
-saveCards(saveCardRequest);
-```
-
-Or add into array from GetSavedToken if there alre
-```Java
-    MidtransSDK.getInstance().getCards(USER_ID, new GetCardCallback() {
-            @Override
-            public void onSuccess(ArrayList<SaveCardRequest> response) {
-                response.add(saveCardRequest);
-                // Then proceed to save updated array list
-                saveCards(saveCardRequest);
-            }
-
-            @Override
-            public void onFailure(String reason) {
-                
-            }
-
-            @Override
-            public void onError(Throwable error) {
-                
-            }
-        });
-```
-
-Save it to merchant server using code below.
-
-```Java
-
-public void saveCards(ArrayList<SaveCardRequest> saveCardRequestList) {
-     MidtransSDK.getInstance().saveCards(USER_ID, saveCardRequestList, new SaveCardCallback() {
-            @Override
-            public void onSuccess(SaveCardResponse response) {
-                // Handle card registration success
-            }
-
-            @Override
-            public void onFailure(String reason) {
-                // Handle card registration failed
-            }
-
-            @Override
-            public void onError(Throwable error) {
-                // Handle card registration error
-            }
-        });
-}
-```
-
 
 ## Sequential Transaction 
 
 You can use the `savedTokenId` obtained in first transaction to proceed the payment without require your customers to input their credit card details again. They just need to input the `CVV`.
 
-### Get Saved Tokens
+### Checkout using `USER_ID`
 
 ```Java
-    MidtransSDK.getInstance().getCards(USER_ID, new GetCardCallback() {
+MidtransSDK.getInstance().checkout(USER_ID, new CheckoutCallback() {
+    @Override
+    public void onSuccess(Token token) {
+         // Handle success checkout
+         // Checkout token
+         String token = token.getTokenId();
+    }
+
+    @Override
+    public void onFailure(Token token, String reason) {
+         // Handle failure when checkout            
+    }
+
+    @Override
+    public void onError(Throwable error) {
+         // Handle error when checkout
+    }
+});
+```
+
+### Get Transaction Details (Including Saved Card) 
+
+```Java
+MidtransSDK.getInstance().getTransactionOptions(tokenId, new TransactionOptionsCallback() {
             @Override
-            public void onSuccess(ArrayList<SaveCardRequest> response) {
-                // Handle success getting saved token list
+            public void onSuccess(Transaction transaction) {
+                // Handle success here
+                // Get Saved Card
+                List<SavedToken> savedTokenList = transaction.getCreditCard().getSavedTokens();
             }
 
             @Override
-            public void onFailure(String reason) {
-                
+            public void onFailure(Transaction transaction, String reason) {
+                // Handle failure here
             }
 
             @Override
             public void onError(Throwable error) {
-                
+                // Handle error here
             }
         });
 ```
-
-This array list of saved cards can be used to show card list in your UI.
-
 
 ### Get Card Token
 
@@ -207,6 +159,7 @@ After user select which card want to be used on next payment, they have need to 
 ```Java
 CardTokenRequest cardTokenRequest = new CardTokenRequest();
 cardTokenRequest.setCardCVV(CVV);
+// SAVED_TOKEN_ID included in SavedToken object obtained in previous step
 cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID);
 cardTokenRequest.setTwoClick(true);
 cardTokenRequest.setSecure(true);
@@ -216,20 +169,47 @@ cardTokenRequest.setClientKey(VT_CLIENT_KEY);
 midtransSDK.getCardToken(cardTokenRequest, new CardTokenCallback() {
             @Override
             public void onSuccess(TokenDetailsResponse response) {
-                actionGetCardTokenSuccess(response);
+                // Card token will be used to charge the payment
+                String cardToken = response.getTokenId();
+                // Success action here
+                // If using 3DS then show the authorization page using WebView. When authorization completed then start the payment
+                // Else start to charge the transaction
             }
 
             @Override
             public void onFailure(TokenDetailsResponse response, String reason) {
-                actionGetCardTokenFailure(response, reason);
+                // Handle failure 
             }
 
             @Override
             public void onError(Throwable error) {
-                actionGetCardTokenError(error);
+                // Handle error
             }
         });
 ```
 
-Then you can proceed charge the transaction just like first transaction. Read again [here](#charge-transaction).
+### Charge Transaction
+
+```Java
+// Create payment model using masked card number from saved token object obtained in previous step
+CreditCardPaymentModel payment = new CreditCardPaymentModel(CARD_TOKEN, IS_SAVE_CARD);
+
+MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, payment, new TransactionCallback() {
+            @Override
+            public void onSuccess(TransactionResponse response) {
+                // Handle payment success
+                
+            }
+
+            @Override
+            public void onFailure(TransactionResponse response, String reason) {
+                // Handle payment failure
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                // Handle payment error
+            }
+        });
+```
 
