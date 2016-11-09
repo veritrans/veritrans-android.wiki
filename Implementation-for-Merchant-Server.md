@@ -1,5 +1,4 @@
-
-### The Merchant server
+# The Merchant server
 
 Merchants need to implement the following web services for SDK to work correctly.
 Note all the below accept and return Content-Type `JSON`
@@ -9,7 +8,7 @@ Content-Type: application/json
 Accept: application/json
 ```
 
-#### Mandatory
+## Mandatory
 
 Create Token(Checkout) : This API proxies the request to [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). This process generates the token necessary for the secure communication between Mobile SDK and Veritrans.
 
@@ -25,20 +24,22 @@ Authorization: Basic Base64(SERVER_KEY + :)
 - Note the above request does not go to `api.veritrans.co.id` but to `app.veritrans.co.id`
 
 ```
-Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/pay
-Production Endpoint: https://app.veritrans.co.id/snap/v1/pay
+Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/transactions
+Production Endpoint: https://app.veritrans.co.id/snap/v1/transactions
 ```
 
-#### Optional
+## Optional (Deprecated)
 
-We also additionaly call a few endpoints if 1-Click or 2-Clicks is enabled (UI Flow Only):
+*This endpoint will be deprecated since Snap was already supported save card*
+
+We also additionally call a few endpoints if 1-Click or 2-Clicks is enabled :
 
 * To Store Credit Card Tokens: We explicitly invoke `POST` on `/users/<userid>/tokens` to allow the backend store generated credit card token after a successful Credit card charge.
 * To Retrieve Credit card Tokens : We explicitly invoke `GET` `GET /users/<user_id>/tokens` to retrieve saved card list.
 
 The *UserId* refers to a generated [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) to associate card collection to each unique user. The mobile SDK generates this UUID during the initialization.
 
-##### Store Credit Card Token
+### Store Credit Card Token
 
 **`POST` on `/users/<userid>/tokens`**
 
@@ -66,7 +67,7 @@ The *UserId* refers to a generated [UUID](https://en.wikipedia.org/wiki/Universa
 Card is saved
 ```
 
-##### List Credit Cards
+### List Credit Cards
 
 **`GET` on `/users/<userid>/tokens`**
 
