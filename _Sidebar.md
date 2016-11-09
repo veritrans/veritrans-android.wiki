@@ -5,7 +5,7 @@
     - [Credit Card](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Payment-Usage)
         - [Two Clicks](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-Two-Clicks)
         - [One Click](https://github.com/veritrans/veritrans-android/wiki/Credit-Card-One-Click)
-        - [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage(Deprecated))
+        - [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
     - [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
     - [KlikBCA](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage)
     - [BCA Klikpay](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage)
