@@ -164,6 +164,29 @@ MidtransSDK.getInstance().checkout(new CheckoutCallback() {
 });
 ```
 
+If you're using two click or one click transaction, you need to provide USER_ID.
+
+```Java
+MidtransSDK.getInstance().checkout(USER_ID, new CheckoutCallback() {
+    @Override
+    public void onSuccess(Token token) {
+        // Checkout token will be used to charge the transaction later
+        String checkoutToken = token.getTokenId();
+        // Action when succeded
+    }
+
+    @Override
+    public void onFailure(Token token, String reason) {
+        // Action when failed
+    }
+
+    @Override
+    public void onError(Throwable error) {
+        // Action when error
+    }
+});
+```
+
 #### Get Enabled Transaction
 
 After done the checkout, you can get Transaction details including enabled transaction options by using `getTransactionOptions` from SDK instance.
@@ -171,7 +194,7 @@ After done the checkout, you can get Transaction details including enabled trans
 This transaction options will be helpful if you're using custom UI to show all enabled payments from MAP.
 
 ```Java
-MidtransSDK.getInstance().getTransactionOptions(tokenId, new TransactionOptionsCallback() {
+MidtransSDK.getInstance().getTransactionOptions(CHECKOUT_TOKEN, new TransactionOptionsCallback() {
     @Override
     public void onSuccess(Transaction transaction) {
         // List of enabled payment method string
