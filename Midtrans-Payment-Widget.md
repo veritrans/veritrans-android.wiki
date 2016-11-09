@@ -50,9 +50,9 @@ Implementation in layout.xml
 - `vtcc_client_key` : Midtrans payment client key required to enable the payment.
 - `vtcc_merchant_url` : Merchant server base URL for charging the payment. Merchant server must use `SNAP`. Implementation follow [this link](https://github.com/veritrans/?utf8=%E2%9C%93&query=snap).
 
-###### Java implementation.
+ Java implementation.
 
-to implement the widget, you need to intiatate it in your code like below. if you want to enable `two click`, you just need to call  `setEnableTwoClick(true)` method.
+To implement the widget, you need to initiatate it in your code like below. if you want to enable `two click`, you just need to call  `setEnableTwoClick(true)` method.
 
 ```Java
 CreditCardForm creditCardForm = (CreditCardForm) findViewById(R.id.credit_card_form);
@@ -60,12 +60,21 @@ CreditCardForm creditCardForm = (CreditCardForm) findViewById(R.id.credit_card_f
 creditCardForm.setMidtransClientKey(VT_CLIENT_KEY);
 // Set merchant URL (string)
 creditCardForm.setMerchantUrl(MERCHANT_URL);
-//enable twoclick feature
-creditCardForm.setEnableTwoClick(true);
+// enable one click or two clicks feature
+// 1 for one click, 2 for two clicks
+creditCardForm.setCardPaymentEnabled(1|2);
 
 ```
 
-## Payment
+#### Checkout (Optional)
+
+This step is only required on one or two clicks payment.
+
+```Java
+creditCardForm.checkout(USER_ID, initializePurchaseRequest());
+```
+
+#### Payment
 *Note*: You must complete previous part before proceed to start the payment.
 
 First, you need to define the transaction details.
@@ -112,8 +121,10 @@ First, you need to define the transaction details.
 
 		// Set Credit Card payment details
         CreditCard creditCard = new CreditCard();
-        // Set to true if you want to activate 3D secure authorization
+        // Set to true if you want to activate one click mode
         creditCard.setSecure(true);
+        // Set to true if you want to activate one click or two clicks mode
+        creditCard.setSaveCard(true);
         transactionRequest(creditCard);
 ```
 
