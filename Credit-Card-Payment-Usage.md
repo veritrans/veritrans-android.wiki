@@ -15,7 +15,6 @@ There are **3 types** of flow for **credit card payments**.
 
 **Notes**
 
-* For 1) and 2) some API must be implemented on the Merchant server backend. See [Merchant Server Implementation Guide](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server) for more information.
 * These features are available on special MID's from Banks and may not be available to all merchants. We will go in detail about these flows ahead.
 * For **normal flow** we can do secure and Insecure way.
     * Secure : With 3d secure validation.
@@ -25,7 +24,15 @@ There are **3 types** of flow for **credit card payments**.
 To set the card click type and the secure mode of the transaction use code below.
 
 ```Java
-MidtransSDK.getTransactionRequest().setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
+CreditCard ccOptions = new CreditCard();
+// True when using two clicks or one click
+ccOptions.setSaveCard(true);
+// True only on one click payment
+ccOptions.setSecure(true);
+// Set credit card options into transaction request
+MidtransSDK.getInstance().getTransactionRequest().setCreditCard(ccOptions);
+
+MidtransSDK.getInstance().getTransactionRequest().setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
 
 CARD_CLICK_TYPE - type of card use these resource strings:
 
@@ -127,7 +134,8 @@ webView.loadUrl(redirectUrl);
 Using Card Token from previous step and checkout token from [this step](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#checkout-transaction) you can start charging the transaction.
 
 ```Java
-MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, CARD_TOKEN, IS_SAVE_CARD, new TransactionCallback() {
+CreditCardPaymentModel payment = new CreditCardPaymentModel(CARD_TOKEN, IS_SAVE_CARD);
+MidtransSDK.getInstance().paymentUsingCard(CHECKOUT_TOKEN, payment, new TransactionCallback() {
     @Override
     public void onSuccess(TransactionResponse response) {
         // Success Action here
