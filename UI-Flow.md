@@ -73,6 +73,62 @@ Then to ensure this replace library theme, please add these lines into your `And
 
 There are two modes of UI flow.
 
+### Skip Customer Details Screen (Optional)
+
+This is optional feature if you want to skip customer details screen.
+
+```Java
+// Set user details
+UserDetail userDetail = new UserDetail();
+userDetail.setUserFullName(FULL_NAME);
+userDetail.setEmail(EMAIL);
+userDetail.setPhoneNumber(PHONE_NUMBER);
+userDetail.setUserId(USER_ID);
+
+// Initiate address list
+ArrayList<UserAddress> userAddresses = new ArrayList<>();
+
+// Initiate and add shipping address
+UserAddress shippingUserAddress = new UserAddress();
+shippingUserAddress.setAddress(shippingAddress);
+shippingUserAddress.setCity(shippingCity);
+shippingUserAddress.setCountry(shippingCountry);
+shippingUserAddress.setZipcode(shippingZipcode);
+shippingUserAddress.setAddressType(Constants.ADDRESS_TYPE_SHIPPING);
+userAddresses.add(shippingUserAddress);
+
+// Initiate and add billing address
+UserAddress billingUserAddress = new UserAddress();
+billingUserAddress.setAddress(billingAddress);
+billingUserAddress.setCity(billingCity);
+billingUserAddress.setCountry(country);
+billingUserAddress.setZipcode(zipcode);
+billingUserAddress.setAddressType(Constants.ADDRESS_TYPE_BILLING);
+userAddresses.add(billingUserAddress);
+
+// if shipping address is same billing address
+// you can user type Constants.ADDRESS_TYPE_BOTH 
+// NOTE: if you use this, skip initiate shipping and billing address above
+UserAddress userAddress = new UserAddress();
+userAddress.setAddress(billingAddress);
+userAddress.setCity(billingCity);
+userAddress.setCountry(country);
+userAddress.setZipcode(zipcode);
+userAddress.setAddressType(Constants.ADDRESS_TYPE_BOTH);
+userAddresses.add(userAddress);
+
+// Set user address to user detail object
+userDetail.setUserAddresses(userAddresses);
+
+// Save the user detail. It will skip the user detail screen
+LocalDataHandler.saveObject("user_details", userDetail);
+```
+
+*Note*:
+- All user details is required to make transactions.
+- Minimum one address is required to make transactions.
+- `USER_ID` is required to enable save card and one-click/two-clicks.
+
 ### Payment Mode
 
 In this flow you **must** set transaction request information to SDK.
@@ -85,16 +141,24 @@ midtransSDK.setTransactionRequest(transactionRequest);
 If you support credit card payment, you must select one of three card click types.
 
 ```Java
+CreditCard creditCardOptions = new CreditCard();
+// Set to true if you want to save card to Snap
+creditCardOptions.setSaveCard(true);
+// Set to true to save card token as `one click` token
+creditCardOptions.setSecure(true);
+
+// Set card payment info
 transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, IS_SECURE);
-
-CARD_CLICK_TYPE - type of card use these resource strings:
-
-- R.string.card_click_type_one_click - for one click
-- R.string.card_click_type_two_click - for two click
-- R.string.card_click_type_none - for normal transaction
-
-IS_SECURE - set to true if using 3D secure
 ```
+
+Note:
+
+- CARD_CLICK_TYPE - type of card use these resource strings:
+    - R.string.card_click_type_one_click - for one click
+    - R.string.card_click_type_two_click - for two click
+    - R.string.card_click_type_none - for normal transaction
+
+- IS_SECURE - set to true if using 3D secure
 
 For more information about transaction request please read [this wiki](https://github.com/veritrans/veritrans-android/wiki/Core-Flow#setting-transaction-details).
 
