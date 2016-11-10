@@ -2,15 +2,14 @@ In this flow SDK provides an UI to take required information from user to execut
 
 To perform transaction using this, follow the steps given below:
 
-1. Setup SDK and customize it (optional).
+1. Setup SDK and customize it (optional). Also this includes finished callback.
 2. Set transaction request information to SDK.
-3. Add event bus subscriber to capture finished transaction response.
 4. Specify which transaction method that is supported by merchant.
 5. Call the startPaymentUiFlow().
 
 #### Usage
 
-Besides [initialization step](https://github.com/veritrans/veritrans-android/wiki/SDK-Initialization#uiflow-initialization) uiflow theme costumization can be done using VeritransSDK instance
+Besides [installation step](https://github.com/veritrans/veritrans-android/wiki/SDK-Installation) uiflow theme costumization can be done using `MidtransSDK` instance
 
 ##### Initialization
 
