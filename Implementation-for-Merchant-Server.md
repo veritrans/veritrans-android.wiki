@@ -20,12 +20,12 @@ Create Token(Checkout) : This API proxies the request to [Snap Backend](https://
 Authorization: Basic Base64(SERVER_KEY + :)
 ```
 
-- Request will be sent to checkout / create transaction endpoint at [Snap Backend](https://snap-docs.veritrans.co.id/#backend-integration). 
-- Note the above request does not go to `api.veritrans.co.id` but to `app.veritrans.co.id`
+- Request will be sent to checkout / create transaction endpoint at [Snap Backend](https://snap-docs.midtrans.com/#backend-integration). 
+- Note the above request does not go to `api.midtrans.com` but to `app.midtrans.com`
 
 ```
-Sandbox Endpoint: https://app.sandbox.veritrans.co.id/snap/v1/transactions
-Production Endpoint: https://app.veritrans.co.id/snap/v1/transactions
+Sandbox Endpoint: https://app.sandbox.midtrans.com/snap/v1/transactions
+Production Endpoint: https://app.midtrans.com/snap/v1/transactions
 ```
 
 ## Optional (Deprecated)
