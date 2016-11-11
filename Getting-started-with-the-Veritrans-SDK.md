@@ -71,7 +71,7 @@ Veritrans SDK is a library that simplifies the process of making transactions on
 2. Create a merchant account in [MAP](https://my.veritrans.co.id)
 3. Setup your merchant accounts settings, in particular Notification URL.
 4. Checkout the [Veritrans SDK Demo App](https://github.com/veritrans/veritrans-android) (can be downloaded from README) and walk through the implementation.
-5. Checkout the [server implementation reference](http://snap-docs.herokuapp.com/#backend-integration), and walk through the API's that you may need to implement on your backend server.
+5. Checkout the [server implementation reference](http://snap-docs.midtrans.com/#backend-integration), and walk through the API's that you may need to implement on your backend server.
 
 ### Security Aspects
 
