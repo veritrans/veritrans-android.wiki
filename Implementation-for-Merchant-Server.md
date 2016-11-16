@@ -1,5 +1,11 @@
 # The Merchant server
 
+## SDK Changes
+There are some changes required on merchant server to make use latest SDK.
+
+- `1.0.x` SDK needs merchant server to redirect the request to `/pay` in Snap endpoint.
+- `1.1.x` SDK needs merchant server to redirect the request to `/transactions` in Snap endpoint.
+
 Merchants need to implement the following web services for SDK to work correctly.
 Note all the below accept and return Content-Type `JSON`
 
