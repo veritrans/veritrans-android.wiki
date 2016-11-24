@@ -40,6 +40,8 @@ CARD_NUMBER, INPUT3, new TransactionCallback() {
         }
     }
 );
+```
+
 ## Capture Transaction Information
 
 It is provided in `TransactionResponse`.
