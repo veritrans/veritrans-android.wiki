@@ -1,4 +1,4 @@
-We publish our SDK to [bintray repository](www.bintray.com). Please add bintray in your repository list(as below)
+We publish our SDK to [bintray repository](https://bintray.com/pt-midtrans/maven). Please add bintray in your repository list(as below)
 
 ### Gradle Setup
 
