@@ -55,13 +55,13 @@ The *UserId* refers to a generated [UUID](https://en.wikipedia.org/wiki/Universa
 [
 	{
 	    "status_code": "200",
-	    "masked_card": "481111-1114",
-	    "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
+	    "cardhash": "481111-1114",
+	    "token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
 	},
 	{
 		"status_code": "200",
-	    "masked_card": "481111-1114",
-	    "saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
+	    "cardhash": "481111-1114",
+	    "token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114"
 	}
 ]
 ```
@@ -86,12 +86,12 @@ None
 ```JSON
 [
 	{
-		"saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
-		"masked_card": "481111-1114"
+		"token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
+		"cardhash": "481111-1114"
 	},
 	{
-		"saved_token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
-		"masked_card": "481111-1114"
+		"token_id": "481111ROMUdhBGMQhjVtEPNcsGee1114",
+		"cardhash": "481111-1114"
 	}
 ]
     
