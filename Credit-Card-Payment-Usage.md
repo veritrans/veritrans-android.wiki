@@ -51,6 +51,7 @@ You must create a tokenize request by using customer credit card details before 
 // CardTokenRequest class contains card details required for getting token.
 CardTokenRequest cardTokenRequest = new CardTokenRequest(CARD_NUMBER, CARD_CVV_NUMBER, EXPIRY_MONTH, EXPIRY_YEAR, CLIENT_KEY);
 // Optional mode
+cardTokenRequest.setSecure(IS_SECURE); // Set to true if this token will need 3DS authorization
 cardTokenRequest.setIsSaved(IS_SAVED); // Set to true if this token will be used later (one click or two click)
 cardTokenRequest.setTwoClick(IS_TWO_CLICK); // Set to true if using two click
 cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click
