@@ -79,7 +79,10 @@ itemDetailsList.add(itemdetails2);
 transactionRequest.setItemDetails(itemDetailsList);
 ```
 
-Note: This was assumed that you have created `transactionRequest` object using required parameters.
+Note: 
+
+- This was assumed that you have created `transactionRequest` object using required parameters.
+- `ITEM_NAME` maximum character length is 50.
 
 ##### Billing Address (Optional)
 
