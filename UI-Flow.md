@@ -145,7 +145,8 @@ CreditCard creditCardOptions = new CreditCard();
 creditCardOptions.setSaveCard(true);
 // Set to true to save card token as `one click` token
 creditCardOptions.setSecure(true);
-
+// Set acquiring bank (Optional)
+creditCardOptions.setBank(BankType.BANK_NAME);
 // Set card payment info
 transactionRequest.setCardPaymentInfo(CARD_CLICK_TYPE, IS_SECURE);
 ```
