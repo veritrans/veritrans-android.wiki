@@ -29,6 +29,9 @@ CreditCard ccOptions = new CreditCard();
 ccOptions.setSaveCard(true);
 // True only on one click payment
 ccOptions.setSecure(true);
+// Optional: Set Acquiring Bank (example: Mandiri)
+ccOptions.setBank(BankType.MANDIRI);
+
 // Set credit card options into transaction request
 MidtransSDK.getInstance().getTransactionRequest().setCreditCard(ccOptions);
 
@@ -55,6 +58,7 @@ cardTokenRequest.setSecure(IS_SECURE); // Set to true if this token will need 3D
 cardTokenRequest.setIsSaved(IS_SAVED); // Set to true if this token will be used later (one click or two click)
 cardTokenRequest.setTwoClick(IS_TWO_CLICK); // Set to true if using two click
 cardTokenRequest.setSavedTokenId(SAVED_TOKEN_ID); // Set the saved token id if using two click
+cardTokenRequest.setBank(BankType.MANDIRI); // Set acquiring bank (Optional)
 ```
 
 #### Tokenize Credit Card Details
