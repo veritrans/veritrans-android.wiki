@@ -34,8 +34,7 @@ Sandbox Endpoint: https://app.sandbox.midtrans.com/snap/v1/transactions
 Production Endpoint: https://app.midtrans.com/snap/v1/transactions
 ```
 
-## Optional (Deprecated)
-
+## Optional 
 *This endpoint will be deprecated since Snap was already supported save card*
 
 We also additionally call a few endpoints if 1-Click or 2-Clicks is enabled :
