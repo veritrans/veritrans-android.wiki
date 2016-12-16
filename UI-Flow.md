@@ -7,11 +7,11 @@ To perform transaction using this, follow the steps given below:
 4. Specify which transaction method that is supported by merchant.
 5. Call the startPaymentUiFlow().
 
-#### Usage
+# Usage
 
 Besides [installation step](https://github.com/veritrans/veritrans-android/wiki/SDK-Installation) uiflow theme costumization can be done using `MidtransSDK` instance
 
-##### Initialization
+## Initialization
 
 To initialize the UI flow SDK, you need to pass the following
 
@@ -168,3 +168,21 @@ To use default UI for Charging Transactions, you can call `startPaymentUiFlow` u
 // start ui flow using activity context
 mMidtransSDK.startPaymentUiFlow(context);
 ```
+
+## About Payment Result
+
+`TransactionResult` is wrapper for UI flow finished transaction object.
+It contains:
+
+- `status` : either `pending`, `success`,  `failed` or `invalid` based on payment API.
+- `transactionResponse`: contains payment response from Payment API. 
+- `transactionCanceled` : this will be set to true only if transaction was canceled from inside SDK. For example when selecting payment method users click back.
+
+Here the step:
+
+- First one to check is `transactionCanceled`. If this was set to true then you don't have to check other field.
+- You can check based on status: 
+`pending` will be only use on asynchronous transaction like bank transfer or internet banking. You can use API to get transaction status or wait for notification comes to your backend to ensure the latest status of the transaction.
+`success` / `failed`: For synchronous transaction you can immediately know the status of the transaction.
+`invalid` : There are unknown error happened.
+- `transactionResponse` for detailed transaction response from Payment API.
