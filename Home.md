@@ -18,6 +18,7 @@
     - [Telkomsel Cash](https://github.com/veritrans/veritrans-android/wiki/Telkomsel-Cash-Payment-Usage)
     - [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
     - [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
+    - [Gift Card Indonesia](https://github.com/veritrans/veritrans-android/wiki/Gift-Card-Payment)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
 - [Embeddable Widgets](https://github.com/veritrans/veritrans-android/wiki/Midtrans-Payment-Widget)
 - [Testing Credentials](https://github.com/veritrans/veritrans-android/wiki/Testing-Credentials)
