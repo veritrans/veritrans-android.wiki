@@ -2,12 +2,12 @@
 
 There are few things that needs to be checked before installment can be used.
 
-1. MID for installment must be activated
+1. MID for installment must be activated (please contact support@midtrans.com to activate MID)
 2. Setup merchant server to handle checkout request. (Please see this [wiki](https://github.com/veritrans/veritrans-android/wiki/Implementation-for-Merchant-Server))
 
 # Setup Merchant Server to support installment
 
-In order to use installment in mobile SDK, merchant server must **intercept** mobile SDK's request and add installment data that sent to Snap backend.
+In order to use installment in mobile SDK, merchant server must **intercept** mobile SDK's request and add installment data that sent to Midtrans backend (snap).
 
 Example of installment data.
 ```json
@@ -35,7 +35,7 @@ To filter only selected card that can use the installment, whitelist_bins` must 
     ],
 ```
 
-Mobile SDK and Snap backend will check if the card number first `n` digits number was contain one of bins available in `whitelist_bins`.
+Mobile SDK and Midtrans backend (snap) will check if the card number first `n` digits number contains one of bins available in `whitelist_bins`.
 
 
 ***
