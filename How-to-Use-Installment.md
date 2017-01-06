@@ -123,5 +123,3 @@ So full example of installment data sent to Snap was like this.
 }
 ```
 
-# Setup Mobile SDK
-
