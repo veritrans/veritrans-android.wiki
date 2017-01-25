@@ -174,6 +174,24 @@ Note: `transactionRequest` is `TransactionRequest` object created in previous st
 
 ## Starting UI Flow
 
+### UI Customization (Optional)
+
+#### Set Save Card Default Checked to True 
+
+```java
+UIKitCustomSetting uiKitCustomSetting = new UIKitCustomSetting();
+uiKitCustomSetting.setSaveCardChecked(true);
+MidtransSDK.getInstance().setUIKitCustomSetting(uiKitCustomSetting);
+```
+
+#### Skip Payment Status
+
+```java
+UIKitCustomSetting uiKitCustomSetting = new UIKitCustomSetting();
+uiKitCustomSetting.setShowPaymentStatus(false);
+MidtransSDK.getInstance().setUIKitCustomSetting(uiKitCustomSetting);
+```
+
 ### Skip Customer Details Screen (Optional)
 
 This is optional feature if you want to skip customer details screen.
@@ -240,9 +258,9 @@ CreditCard creditCardOptions = new CreditCard();
 creditCardOptions.setSaveCard(true);
 // Set to true to save card token as `one click` token
 creditCardOptions.setSecure(true);
-// Set acquiring bank (Optional)
+// Set acquiring bank
 creditCardOptions.setBank(BankType.BANK_NAME);
-// Set MIGS channel (Optional for BCA and Maybank)
+// Set MIGS channel (Required for BCA, MAYBANK, and BRI acquiring bank)
 creditCardOptions.setChannel(CreditCard.MIGS);
 // Set Credit Card Options
 transactionRequest.setCreditCard(creditCardOptions);
