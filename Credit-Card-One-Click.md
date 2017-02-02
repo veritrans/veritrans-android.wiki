@@ -49,6 +49,31 @@ MidtransSDK.getInstance().checkout(USER_ID, new CheckoutCallback() {
 Note:
 You **must** give SDK `USER_ID` so SDK can differentiate the card's owner.
 
+### Get Transaction Details (Including Saved Card) 
+
+this step will be used to get transaction information (snap token, transaction details, enabled payment type, info merchant and information about creditcard.
+
+```Java
+MidtransSDK.getInstance().getTransactionOptions(tokenId, new TransactionOptionsCallback() {
+            @Override
+            public void onSuccess(Transaction transaction) {
+                // Handle success here
+                // Get Saved Card
+                List<SavedToken> savedTokenList = transaction.getCreditCard().getSavedTokens();
+            }
+
+            @Override
+            public void onFailure(Transaction transaction, String reason) {
+                // Handle failure here
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                // Handle error here
+            }
+        });
+```
+
 ### Get Card Token
 
 ```Java
