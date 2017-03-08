@@ -1,4 +1,4 @@
-# Deprecated
+# Save Card
 This feature will be deprecated since save card was already supported by Snap.
 
 Our SDK has been provide feature to allow merchant save credit card info to enable payment using `two_click` and `one_click` options. to enable this feature make sure your merchant server has save/get card mechanism.
