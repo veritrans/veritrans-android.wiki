@@ -29,11 +29,11 @@ for transaction using bank transfer, You can use methods API of midtrans SDK bel
 midtransSDK.paymentUsingBankTransferBCA(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
 
-//bank tranfer permata
+//bank tranfer Permata
 midtransSDK.paymentUsingBankTransferPermata(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
 
-//bank tranfer permata
+//bank tranfer BNI
 midtransSDK.paymentUsingBankTransferBni(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
 
