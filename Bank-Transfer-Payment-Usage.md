@@ -1,7 +1,8 @@
-There are two banks supported at this SDK.
+There are four banks supported at this SDK.
 
 - BCA
 - Permata
+- BNI
 - Other Banks (Using Permata)
 
 ### Implementation
@@ -27,9 +28,15 @@ for transaction using bank transfer, You can use methods API of midtrans SDK bel
 //bank transfer BCA
 midtransSDK.paymentUsingBankTransferBCA(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
+
 //bank tranfer permata
 midtransSDK.paymentUsingBankTransferPermata(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
+
+//bank tranfer permata
+midtransSDK.paymentUsingBankTransferBni(
+        AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
+
 //bank tranfer all
 midtransSDK.paymentUsingBankTransferAllBank(
         AUTHENTICATION_TOKEN, EMAIL_USER, transactionCallback);
