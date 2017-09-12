@@ -27,23 +27,17 @@ To set the card click type and the secure mode of the transaction use code below
 CreditCard ccOptions = new CreditCard();
 // True when using two clicks or one click
 ccOptions.setSaveCard(true);
-// True only on one click payment
+// set secure= true to enable 3ds secure optional
+// one oneclick mode this is mandatory
 ccOptions.setSecure(true);
-// Optional: Set Acquiring Bank (example: Mandiri)
-ccOptions.setBank(BankType.MANDIRI);
+// Set bank name when using MIGS channel
+creditCardOptions.setBank(BankType.BANK_NAME);
+// Set MIGS channel (ONLY for BCA, BRI and Maybank Acquiring bank)
+creditCardOptions.setChannel(CreditCard.MIGS);
 
 // Set credit card options into transaction request
 MidtransSDK.getInstance().getTransactionRequest().setCreditCard(ccOptions);
-
-MidtransSDK.getInstance().getTransactionRequest().setCardPaymentInfo(CARD_CLICK_TYPE, isSecure);
-
-CARD_CLICK_TYPE - type of card use these resource strings:
-
-- R.string.card_click_type_one_click - for one click
-- R.string.card_click_type_two_click - for two click
-- R.string.card_click_type_none - for normal transaction
-
-IS_SECURE - set to true if using 3D secure
+  
 ```
 
 #### Create Tokenize Request
