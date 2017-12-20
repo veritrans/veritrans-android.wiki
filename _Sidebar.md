@@ -20,7 +20,6 @@
     - [Indomaret](https://github.com/veritrans/veritrans-android/wiki/Indomaret-Payment-Usage)
     - [Kiosan](https://github.com/veritrans/veritrans-android/wiki/Kiosan-Payment-Usage)
     - [Gift Card Indonesia](https://github.com/veritrans/veritrans-android/wiki/Gift-Card-Payment)
-    - [GO-PAY](https://github.com/veritrans/veritrans-android/wiki/GO-PAY-Payment-Usage)
     - [Additional Payment Features](https://github.com/veritrans/veritrans-android/wiki/Additional-Payment-Features)
 - [UI Flow](https://github.com/veritrans/veritrans-android/wiki/UI-Flow)
 - [Widgets](https://github.com/veritrans/veritrans-android/wiki/Midtrans-Payment-Widget)
