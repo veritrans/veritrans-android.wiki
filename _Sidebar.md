@@ -8,7 +8,7 @@
         - [Save Card](https://github.com/veritrans/veritrans-android/wiki/Register-Credit-Card-Usage)
         - [Register Card](https://github.com/veritrans/veritrans-android/wiki/Register-Card)
     - [Bank Transfer](https://github.com/veritrans/veritrans-android/wiki/Bank-Transfer-Payment-Usage)
-    - [GO-PAY] (https://github.com/veritrans/veritrans-android/wiki/GO-PAY)
+    - [GO-PAY](https://github.com/veritrans/veritrans-android/wiki/GO-PAY)
     - [KlikBCA](https://github.com/veritrans/veritrans-android/wiki/KlikBCA-Payment-Usage)
     - [BCA Klikpay](https://github.com/veritrans/veritrans-android/wiki/BCA-Klikpay-Payment-Usage)
     - [Mandiri Clickpay](https://github.com/veritrans/veritrans-android/wiki/Mandiri-Clickpay-Payment-Usage)
