@@ -100,7 +100,14 @@ To comply with change in MAP, you need to pay attention to merchant preference J
 }
 ```
 
-The adjustment is done by observing the value of **other_va_processor** (either _bni_va_ or _permata_va_) and displays respective instructions. Please note that VA number and its expiration need to be adjusted. For example, after confirming payment using other bank transfer, the response will be one of the following.
+The adjustment is done by observing the value of **other_va_processor** (either _bni_va_ or _permata_va_) and displays respective instructions. 
+
+>Get other VA processor
+```java
+String otherVaProcessor = MidtransSDK.getInstance().getMerchantData().getPreference().getOtherVaProcessor();
+```
+
+Please note that VA number and its expiration need to be adjusted. For example, after confirming payment using other bank transfer, the response will be one of the following.
 
 >If other VA processor set to Permata
 ```xml
