@@ -28,5 +28,5 @@ MidtransSDK.getInstance().cardRegistration(cardNumber, cvv, expiryMonth, expiryY
 
 Notes: 
 
-- Card expiry must be 4 digits year. 
-- Example: 2020.
+- Card expiry consists of `expiryMonth` and `expiryYear`. Both are `String` and should follow this format : 2 digit for `expiryMonth` (for example : "02"), and 4 digit for `expiryYear` (for example : "2020").
+- CVV is `String` too, with number of digit between 3 or 4, based on card. Mastercard, Visa, or JCB usually has 3 digit CVV, while American Express has 4.
