@@ -401,6 +401,12 @@ MidtransSDK.getInstance().startKiosonUIFlow(ACTIVITY_CONTEXT);
 MidtransSDK.getInstance().startGiftCardUIFlow(ACTIVITY_CONTEXT);
 ```
 
+#### Akulaku
+
+```java
+MidtransSDK.getInstance().startAkulakuUIFlow(ACTIVITY_CONTEXT);
+```
+
 ## About Payment Result
 
 `TransactionResult` is wrapper for UI flow finished transaction object.
