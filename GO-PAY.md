@@ -87,10 +87,7 @@ String snapToken = getMidtransSDK().readAuthenticationToken();
 MidtransSDK.getInstance().getTransactionStatus(snapToken, new GetTransactionStatusCallback() {
             @Override
             public void onSuccess(TransactionStatusResponse response) {
-                if (response != null && !isPaymentPending(response)) {
-                    transactionResponse = convertTransactionStatus(response);
-                    view.onGetTransactionStatusSuccess(transactionResponse);
-                }
+                // do action for response
             }
 
             @Override
@@ -100,7 +97,7 @@ MidtransSDK.getInstance().getTransactionStatus(snapToken, new GetTransactionStat
 
             @Override
             public void onError(Throwable error) {
-                view.onGetTransactionStatusError(error);
+                // do action if error
             }
         });
 ```
