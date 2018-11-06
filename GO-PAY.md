@@ -65,9 +65,9 @@ For QR code method, simply load QR code as image using your favorite library (or
 
 ## Handle Result
 
-Result of transaction can receive by host app with 2 type of method, first method is with application deeplink and the second is without application deeplink.
+Result of transaction can receive by host app with 2 type of method, first method is with callback deeplink (to host-app) and the second is without callback deeplink.
 
-### With application deeplink method
+### With callback deeplink (to host-app) method
 
 First you need to implement deeplink in your app, please follow deeplink from google developers from this [link](https://developer.android.com/training/app-links/deep-linking). Then when you make transaction request, add GO-PAY object to transaction request like this :
 ```Java
@@ -79,7 +79,7 @@ That's all, after this when you make payment with GO-PAY from GO-JEK app it will
 
 Note : This only work with latest GO-JEK app
 
-### Without deeplink method
+### Without callback deeplink method
 
 For this method you not need set your application deeplink, so after making payment, just check your transaction with this method from sdk
 ```Java
