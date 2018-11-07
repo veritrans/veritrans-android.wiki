@@ -30,3 +30,7 @@ Notes:
 
 - Card expiry consists of `expiryMonth` and `expiryYear`. Both are `String` and should follow this format : 2 digit for `expiryMonth` (for example : "02"), and 4 digit for `expiryYear` (for example : "2020").
 - CVV is `String` too, with number of digit between 3 or 4, based on card. Mastercard, Visa, or JCB usually has 3 digit CVV, while American Express has 4.
+- Number of digit for expiryMonth (example : it must be 2 digits)
+Reason : there is an error while merchant try to input 1 digit for this parameter, but there is no clue what’s gone wrong regarding the code.
+- Number of digit for expiryYear (example : it must be 4 digits)
+- Number of digit for cvv (example : it must be 3 digits)
