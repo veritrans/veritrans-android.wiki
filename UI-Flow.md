@@ -240,7 +240,7 @@ userAddresses.add(userAddress);
 userDetail.setUserAddresses(userAddresses);
 
 // Save the user detail. It will skip the user detail screen
-LocalDataHandler.saveObject("user_details", userDetail);
+LocalDataHandler.saveObject("user_detail", userDetail);
 ```
 
 *Note*:
