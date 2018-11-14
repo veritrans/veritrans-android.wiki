@@ -201,7 +201,7 @@ MidtransSDK.getInstance().getTransactionOptions(CHECKOUT_TOKEN, new TransactionO
     @Override
     public void onSuccess(Transaction transaction) {
         // List of enabled payment method string
-        List<String> enabledMethods = transaction.getTransactionData().getEnabledPayments();
+           List<EnabledPayment> enabledMethods = transaction.getEnabledPayments();
     }
 
     @Override
