@@ -214,26 +214,27 @@ MidtransSDK.getInstance().getTransactionOptions(CHECKOUT_TOKEN, new TransactionO
 });
 ```
 
-Table of payment codes returned from `getTransactionOptions`
+Table of payment codes returned from `getEnabledPayments`
 
 | Payment Code     | Payment Name           |
 | ---------------- | ---------------------- |
 | credit_card      | Credit Card            |
-| permata_va       | Bank Transfer Permata  |
 | bca_va           | Bank Transfer BCA      |
-| all_va           | Bank Transfer All Bank |
 | echannel         | Mandiri Bill           |
-| bca_klikpay      | BCA Klikpay            |
+| bni_va           | Bank Transfer BNI      |
+| permata_va       | Bank Transfer Permata  |
+| other_va         | Bank Transfer All Bank |
+| gopay            | Gopay                  |
 | bca_klikbca      | KlikBCA                |
+| bca_klikpay      | BCA Klikpay            |
 | mandiri_clickpay | Mandiri Clickpay       |
-| mandiri_ecash    | Mandiri E-Cash         |
-| bri_epay         | BRI E-Pay              |
 | cimb_clicks      | CIMB Clicks            |
+| danamon_online   | Bank Transfer Danamon  |
+| bri_epay         | BRI E-Pay              |
+| mandiri_ecash    | Mandiri E-Cash         |
 | telkomsel_cash   | Telkomsel Cash         |
-| indosat_dompetku | Indosat Dompet         |
-| xl_tunai         | XL Tunai               |
-| cstore           | Indomaret              |
-| kioson           | Kioson                 |
+| indomaret        | Indomaret              |
+| akulaku          | Akulaku                |
 
 #### Charge Transaction
 
